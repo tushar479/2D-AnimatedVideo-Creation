@@ -1,0 +1,21 @@
+{
+ "indoor": [],
+ "scenes": [
+  {
+   "from": 130.08,
+   "to": 132.76,
+   "bg": [
+    "throne"
+   ],
+   "why": "auto: narration has 'throne'"
+  },
+  {
+   "from": 132.76,
+   "to": 135.33,
+   "bg": [
+    "prison"
+   ],
+   "why": "auto: narration has 'prisoner'"
+  }
+ ]
+}

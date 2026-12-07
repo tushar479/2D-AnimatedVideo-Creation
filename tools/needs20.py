@@ -1,0 +1,12 @@
+N=[
+(0,'bitter',0,'prop:label'),(1,'mountain',0,'prop:label'),
+(5,'bitter',0,'prop:trough'),(6,'tree',0,'prop:sapling'),(6,'sweet',0,'prop:label'),
+(7,'twelve',0,'prop:label'),(7,'seventy',0,'prop:label'),
+(9,'quail',0,'prop:swarm'),(9,'manna',0,'prop:label'),
+(10,'worms',0,'prop:label'),(10,'forty',0,'prop:label'),
+(11,'water',0,'prop:trough'),
+(12,'rock',0,'prop:rock'),(12,'poured',0,'prop:stream'),
+(15,'stone',0,'prop:rock'),
+(18,'thousands',0,'prop:label'),
+(20,"eagles'",0,'prop:label'),
+(22,'lightning',0,'prop:label'),(23,'shook',0,'prop:label')]

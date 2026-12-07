@@ -1,0 +1,31 @@
+# Cast and acting rules (Bible in 365 Days)
+
+Added 2026-11-29 after the engine review: every character looked alike, and acting had to be placed by hand.
+
+## 1. Cast plan BEFORE building scenes
+For every day list who appears, their culture, age, body type and role, then pick presets (`python3 castsheet.py --keys a,b,c out.jpg` shows them; `--all` shows every preset; `--day dayN.json` shows the cast of a built day).
+`python3 castqa.py dayN.json` warns about: Hebrew-only cast in a Pharaoh's hall, adult-sized children, 4+ identical characters in a crowd, characters not in the culture table (add them to CULT in castqa.py).
+
+## 2. Presets (engine.html CAST)
+- Egyptians: egSoldier, egSoldier2, egGuard, egTaskmaster (hold whip), egOfficial, egMagician, egQueen, egMaid, pharaohN (nemes, false beard, collar), mosesPrince.
+- Hebrews/Israelites: hebSlave1-3, hebWorker, hebMother, midwife1, midwife2, moses (young), mosesOld (white beard, stoop), aaron (mitre + ephod).
+- Midian: zipporah, jethro.
+- Body types: childA, childB, girlA, toddler (big head, short body), elderBent, heavyMan, thinMan.
+- Per-actor override: actor key `costume:{...}` merges over the preset (hold items: `hold:'spear'|'sword'|'shield'|'whip'|'scroll'|'crook'|'rod'`).
+- Costume properties: hem, bare, slv, barefoot, sandal, trim, w/h (body), head (head scale), stoop, fw/fh, nose, freckles, scar, kohl, bw, nemes/nemes2, wig/wigBand, mitre, headband, beard:'pharaoh', collar, armor, ephod, gait (walk style: heavy elder child march tired brisk).
+- Rules: Egyptians never wear plain Hebrew tunics; slaves are barefoot; children use child presets AND scale <= 1; no more than 3 copies of one preset in a scene (use `crowd()` with several presets).
+
+## 3. Acting (engine keys, all scene-local seconds)
+- `emo:[[t,'fear',k],[t2,'none']]` emotions: fear grief joy anger awe shame relief love worry shock pride resolve weary plead suspicion hope. Face + posture + build-up/settle; grief/fear also tremble, grief shows tears. Faces also available via `mood` (older key).
+- `gest:[[t,'plead',dur]]` gestures: beckon plead shield mourn facehands bowlow chest gasp wring handsup reach fist embrace point shrug recoil.
+- `gaze:[[t,target]]` target = world x | char name | 'down' 'up' 'away' 'cam'. Eyes lead, head follows .15 s later. Sad/ashamed emotions look down automatically.
+- Automatic: listeners nod at the end of the speaker's phrases and mirror the speaker's emotion (fear->worry, grief->sad, joy->joy ...), blinking is irregular with double blinks, characters lean forward when they start walking and settle after stopping, gait styles per body type. Switch off with scene `noreact` / `noweight` or actor `noreact` / `noweight`; `empathy` (0-1) sets the mirror strength.
+- beats.py helpers: `emo(t0,name,k,until)`, `gest(t0,name,dur)`, `gaze(t0,target)` -> merge()-friendly.
+
+## 4. Place acting from the narration automatically
+`python3 autoact.py dayN.json words.json out.json [--report] [--force]`
+Scans the narration words per scene: wept/died/afraid/rejoiced/bowed/embraced/pleaded ... add emotion + gesture to the NAMED subject (name found in the 12 words before), or to the whole scene for group words (famine, died). Skips negations ("do not be afraid"), lying/sitting actors for gestures, and actors with hand-authored arm keys or emo/gest. Always look at one still per changed scene and run qa13.py afterwards.
+On Day 16: 26 acting words found, 34 beats added, qa13 0 of 62 fail.
+
+## 5. Tests
+`acttest.py emo|gest out.jpg [char] [T]` all emotions / gestures on one char; `acttest2.py scene.json out.jpg t1,t2,..` strip of a scene JSON; `acttest3.py day.json words.json out.jpg sceneIdx t1,t2,..` strip from a built day (served from /root/proto).
