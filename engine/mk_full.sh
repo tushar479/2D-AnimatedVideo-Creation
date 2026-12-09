@@ -3,7 +3,7 @@ python3 - <<'PY'
 import os
 h=open('engine.html').read()
 i=h.rindex('</script>')
-files=[f for f in ('engine2.js','engine3_night.js','engine4_cinema.js') if os.path.exists(f)]
+files=[f for f in ('engine2.js','engine3_night.js','engine4_cinema.js','engine5_sinai.js') if os.path.exists(f)]
 parts=[open(f).read() for f in files]
 open('engine_full.html','w').write(h[:i]+'\n'+'\n'.join(parts)+'\n'+h[i:])
 print('built engine_full.html from',files)

@@ -5,7 +5,7 @@ exit 1 if any ERR."""
 import json,re,sys
 NIGHT=r"night|midnight|moon|stars?|darkness|dark|evening|dusk"
 DAY=r"morning|dawn|sunrise|noon|daylight|by day|sunshine|afternoon"
-HONOR={'camp','desert','wild','sea','gate','field','mountain','night'}   # backgrounds that draw opt.sky (needs engine3_night.js)
+HONOR={'camp','desert','wild','sea','gate','field','mountain','night','sinai'}   # backgrounds that draw opt.sky (needs engine3_night.js)
 IGNORE={'interior','chamber','throne','prison','temple','cave'}          # fixed indoor look; sky irrelevant
 def main(plan,words):
     P=json.load(open(plan));P=P['scenes'] if isinstance(P,dict) else P

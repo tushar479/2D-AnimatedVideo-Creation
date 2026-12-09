@@ -1,0 +1,8 @@
+{"indoor":[],
+ "scenes":[
+ {"from":6.6,"to":11.94,"bg":["throne"],"why":"Joseph planning, in Pharaoh's palace"},
+ {"from":23.39,"to":31.86,"bg":["throne"],"why":"Joseph before Pharaoh"},
+ {"from":78.99,"to":99.08,"bg":["throne"],"why":"Jacob meets Pharaoh in his court"},
+ {"from":119.6,"to":210.9,"bg":["chamber"],"why":"Jacob old and sick, in his bed"},
+ {"from":234.72,"to":265.6,"bg":["throne"],"why":"Joseph in his palace hall"},
+ {"from":265.6,"to":290.03,"bg":["throne","chamber"],"why":"Joseph at home; his deathbed"}]}
