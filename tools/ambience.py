@@ -49,7 +49,7 @@ BEDS={'wind':wind,'fire':fire,'crickets':crickets,'birds':birds,'waves':waves,'r
 def plan(sc):
     o=sc.get('opt') or {};bg=sc.get('bg');night=o.get('sky')=='night';L={}
     if sc.get('card'):return L
-    outdoor=bg in('camp','desert','field','wild','mountain','gate','sea','night')
+    outdoor=bg in('camp','desert','field','wild','mountain','gate','sea','night','sinai')
     if outdoor:L['wind']=.5 if bg!='sea' else .35
     if night and outdoor:L['crickets']=.9
     elif outdoor and bg in('field','camp','desert','gate') :L['birds']=.6
@@ -60,7 +60,7 @@ def plan(sc):
         if p.get('t') in('flame','torch','altar','pot','bush','pillar','cpillar'):L['fire']=max(L.get('fire',0),.7 if p['t']!='torch' else .4)
     if bg=='throne' or 'crowd' in (o.get('life') or []):L['crowd']=.5
     if bg in('interior','chamber','prison','temple','cave'):L['wind']=.15
-    if bg=='cave' and o.get('fire'):L['fire']=.8
+    if bg in('cave','sinai') and o.get('fire'):L['fire']=.8 if bg=='cave' else .35
     return L
 def main():
     day=json.load(open(sys.argv[1]));out=sys.argv[2];S=day['scenes'];T=max(s['t0']+s['dur'] for s in S);n=int(T*sr)+sr
