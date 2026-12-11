@@ -49,7 +49,7 @@ BEDS={'wind':wind,'fire':fire,'crickets':crickets,'birds':birds,'waves':waves,'r
 def plan(sc):
     o=sc.get('opt') or {};bg=sc.get('bg');night=o.get('sky')=='night';L={}
     if sc.get('card'):return L
-    outdoor=bg in('camp','desert','field','wild','mountain','gate','sea','night','sinai')
+    outdoor=bg in('camp','desert','field','wild','mountain','gate','sea','night','sinai','tabernacle')
     if outdoor:L['wind']=.5 if bg!='sea' else .35
     if night and outdoor:L['crickets']=.9
     elif outdoor and bg in('field','camp','desert','gate') :L['birds']=.6

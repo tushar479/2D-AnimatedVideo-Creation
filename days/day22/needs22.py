@@ -1,0 +1,1 @@
+N=[(7,'covered',0,'prop:ark'),(8,'tablets',0,'prop:tablets'),(9,'mercy',0,'prop:label'),(11,'bread',0,'prop:tabtable'),(12,'seven',0,'prop:menorah'),(13,'goat',0,'prop:lamb'),(13,'ram',0,'prop:ram'),(15,'covered',0,'prop:baltar'),(17,'pure',0,'prop:jar'),(4,'acacia',0,'prop:acacia')]
