@@ -89,6 +89,6 @@ for s0 in np.sort(rng.uniform(sb(28),sb(29),int((sb(29)-sb(28))*1.6))):burst(s0,
 for f,s0 in((587.3,sb(29)+.5),(880,sb(29)+.7),(1174.7,sb(29)+1.5)):bell(f,s0,1.1,.045)
 out+=lp(nz,900)*win(0,sb(2),1,1)*.02
 out*=(1-sm(DUR-2,DUR+.4,t))
-V=np.zeros(N);V[:len(v)]=v[:N];w=int(.2*SR);c=np.cumsum(np.abs(V));env=np.zeros(N);env[w:]=(c[w:]-c[:-w])/w;env=np.roll(env,-w//2);env=np.clip(env/(np.percentile(env,95)+1e-9),0,1);out*=1-.55*env
-mix=V/(abs(V).max()+1e-9)*.9+out/(abs(out).max()+1e-9)*.5;mix/=max(1,abs(mix).max()/.95)
+V=np.zeros(N);V[:len(v)]=v[:N];w=int(.2*SR);c=np.cumsum(np.abs(V));env=np.zeros(N);env[w:]=(c[w:]-c[:-w])/w;env=np.roll(env,-w//2);env=np.clip(env/(np.percentile(env,95)+1e-9),0,1);out*=1-.8*env
+mix=V/(abs(V).max()+1e-9)*.9+out/(abs(out).max()+1e-9)*.28;mix/=max(1,abs(mix).max()/.95)
 wavfile.write('data/mix.wav',SR,(np.stack([mix,mix],1)*32767).astype(np.int16));print('audio ok',DUR)
