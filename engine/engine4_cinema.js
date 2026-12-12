@@ -47,7 +47,7 @@ act=function(R,a,t,sc){R=_act(R,a,t,sc);if(sc.noact)return R;const P=profOf(a),s
  R.kn=a.kneel!==undefined?KF(a.kneel,t,1):0;if(R.kn>.02)R.bow=(R.bow||0)+.26*R.kn;
  return R};
 /* ---- new interaction moves (arm targets are in the partner's frame, same convention as LNK.hug) ---- */
-const EXT={
+const EXT=window.CIN.EXT={
  shield:{base:'hug',D:92,N:[-10,-176],F:[-24,-150],hp:'flat',bow:.16,tilt:.06},      /* shielding a child / covering someone */
  support:{base:'hug',D:96,N:[-38,-112],F:[-30,-84],hp:'grasp',bow:.05,tilt:.05},      /* arm round the back, holding someone up */
  lift:{base:'hug',D:98,N:[-22,-70],F:[-22,-40],hp:'grasp',bow:.13,tilt:.03},          /* helping someone up from the ground */
