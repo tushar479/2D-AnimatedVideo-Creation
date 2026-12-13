@@ -87,3 +87,17 @@ window.ENG7={v:'7.0'};
  function dens(k){if(!Array.isArray(k)||k.length<2||typeof k[0]!=='object'||k.__d)return k;const o=[];for(let i=0;i<k.length-1;i++){const a=k[i],b=k[i+1];o.push(a);if(b[0]-a[0]>.4)for(let j=1;j<8;j++){const u=j/8;o.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*sm(u)])}}o.push(k[k.length-1]);o.__d=1;return o}
  drawScene=function(sc,t,...r){if(sc&&sc.polish&&sc.cam&&!sc._pol){sc._pol=1;for(const c of ['x','y','z'])if(sc.cam[c])sc.cam[c]=dens(sc.cam[c])}return _ds.call(this,sc,t,...r)};
  window.ENG7=Object.assign(window.ENG7||{},{v:'7.1',polish:1})})();
+/* ---- label safe area (always on): labels are screen-space; keep the whole text inside a 70px margin ---- */
+(function(){const _dp=drawProp;drawProp=function(p,st,t){if(p&&p.t==='label'&&p.text&&st){const hw=String(p.text).length*56*st.s/2+70,hh=46*st.s+60;const x=Math.max(hw,Math.min(W-hw,st.x)),y=Math.max(hh,Math.min(H-hh,st.y));if(x!==st.x||y!==st.y)st=Object.assign({},st,{x,y})}return _dp.call(this,p,st,t)}})();
+/* ---- camera guard (opt-in: sc.guard=1, scenes with sc.cam): shrink zoom / shift so every live actor's head and feet stay inside the frame ---- */
+(function(){const _ds=drawScene;
+ drawScene=function(sc,t,...r){if(!(sc&&sc.guard&&sc.cam&&!sc.dir))return _ds.call(this,sc,t,...r);
+  const tl=t-(sc.toff||0),lift=sc.lift===undefined?70:sc.lift;let z=KF(sc.cam.z||1,tl,1),cx=KF(sc.cam.x||0,tl,1),cy=KF(sc.cam.y||0,tl,1);
+  const pts=[];for(const a of sc.actors||[]){if(a.exit||a.back)continue;const s=actorState(a,t,sc);if(s.x<-150||s.x>W+150)continue;pts.push([s.x,s.y-(s.sit?222:330)*s.s,120*s.s],[s.x,s.y,120*s.s])}
+  if(pts.length){const M=70,sx=(x,z,cx)=>W/2+z*(x-W/2-cx),sy=(y,z,cy)=>H/2+z*(y-H/2-cy-lift);
+   for(let it=0;it<8;it++){let bad=0;for(const [x,y,hw] of pts){const X=sx(x,z,cx),Y=sy(y,z,cy);if(X-hw*z<M||X+hw*z>W-M||Y<M*.6||Y>H-M*.6)bad=1}
+    if(!bad)break;
+    // first try shifting to centre the group, then zoom out
+    const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);cx=(Math.min(...xs)+Math.max(...xs))/2-W/2;cy=Math.min(Math.max((Math.min(...ys)+Math.max(...pts.map(p=>p[1])))/2-H/2-lift,-120),0);z=Math.max(1,z*.93)}}
+  const old=sc.cam;sc.cam={z:[[0,z]],x:[[0,cx]],y:[[0,cy]]};try{return _ds.call(this,sc,t,...r)}finally{sc.cam=old}};
+ window.ENG7=Object.assign(window.ENG7||{},{v:'7.2',guard:1,labelsafe:1})})();
