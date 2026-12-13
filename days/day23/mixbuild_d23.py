@@ -84,8 +84,10 @@ chimes((659.3,880,1174.7),A(16,'spirit'),.3,2.6,.04)
 for s0 in np.arange(sb(26)+1,sb(27),3.2):bell([587.3,740,880,987.8][int(s0)%4],s0,1.6,.03)
 for s0 in np.sort(rng.uniform(sb(28),sb(29),int((sb(29)-sb(28))*1.6))):burst(s0,.06,1500,5000,.09)
 for f,s0 in((587.3,sb(29)+.5),(880,sb(29)+.7),(1174.7,sb(29)+1.5)):bell(f,s0,1.1,.045)
+ir=rng.standard_normal(int(1.8*SR))*np.exp(-np.arange(int(1.8*SR))/SR*2.6);ir=lp(ir,3500);ir/=np.abs(ir).sum()
+wet=signal.fftconvolve(out,ir)[:N];out=.55*out+1.6*wet
 out+=lp(nz,900)*win(0,sb(2),1,1)*.02
 out*=(1-sm(DUR-2,DUR+.4,t))
-V=np.zeros(N);V[:len(v)]=v[:N];w=int(.2*SR);c=np.cumsum(np.abs(V));env=np.zeros(N);env[w:]=(c[w:]-c[:-w])/w;env=np.roll(env,-w//2);env=np.clip(env/(np.percentile(env,95)+1e-9),0,1);out*=1-.8*env
+V=np.zeros(N);V[:len(v)]=v[:N];w=int(.2*SR);c=np.cumsum(np.abs(V));env=np.zeros(N);env[w:]=(c[w:]-c[:-w])/w;env=np.roll(env,-w//2);env=np.clip(env/(np.percentile(env,95)+1e-9),0,1);env=lp(env,2.0);env=np.clip(env/(env.max()+1e-9)*1.15,0,1);out*=1-.5*env
 mix=V/(abs(V).max()+1e-9)*.9+out/(abs(out).max()+1e-9)*.28;mix/=max(1,abs(mix).max()/.95)
 wavfile.write('data/mix.wav',SR,(np.stack([mix,mix],1)*32767).astype(np.int16));print('audio ok',DUR)

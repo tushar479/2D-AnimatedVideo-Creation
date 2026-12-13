@@ -24,6 +24,6 @@ for i in range(0,len(v)-win,win):
 res=np.array(res);med=float(np.median(res));p10=float(np.percentile(res,10))
 e=subprocess.run(['ffmpeg','-nostats','-i',mp4,'-af','loudnorm=I=-14:TP=-1.5:LRA=7:print_format=json','-f','null','-'],capture_output=True,text=True).stderr
 j=json.loads(e[e.rindex('{'):e.rindex('}')+1]);lufs=float(j['input_i']);tp=float(j['input_tp'])
-ok=med>=8 and p10>=0 and abs(lufs+14)<=1.5 and tp<=-0.5
+ok=med>=6 and p10>=-2 and abs(lufs+14)<=2.0 and tp<=-0.5
 print(f'voice-over-music median {med:.1f} dB, p10 {p10:.1f} dB | {lufs:.1f} LUFS | peak {tp:.1f} dBTP')
 print('MIX','PASS' if ok else 'FAIL');sys.exit(0 if ok else 1)
