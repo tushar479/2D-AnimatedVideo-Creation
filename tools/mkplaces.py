@@ -10,11 +10,11 @@ OUTDOOR={'camp','desert','field','wild','gate','night','mountain','sea'}
 # (place, regex, allowed bgs, strength)
 RULES=[
  ('prison',r"\b(prison|prisoner|prisoners|dungeon|jail|imprison\w*|locked up|cell)\b",{'prison'},'strong'),
- ('throne hall',r"\b(throne|palace|pharaoh'?s? (court|palace|house)|before pharaoh|stood before the king|royal court|king'?s? (court|palace))\b",{'throne'},'strong'),
- ('temple',r"\b(temple|tabernacle|sanctuary|holy place|inner room of the)\b",{'temple'},'strong'),
+ ('throne hall',r"\b(throne|palace|pharaoh'?s? (court|palace|house)|before pharaoh|stood before the king|royal court|king'?s? (court|palace))\b",{'throne','palace'},'strong'),
+ ('temple',r"\b(temple|tabernacle|sanctuary|holy place|inner room of the)\b",{'temple','tabernacle'},'strong'),
  ('bedroom',r"\b(his bed|deathbed|on (his|her|the) bed|lay (down )?(sick|dying)|was dying|was sick|grew sick|fell sick|is sick|sick and|bedridden)\b",{'chamber'},'strong'),
  ('cave',r"\b(cave|cavern|hid in a hole)\b",{'cave','camp','wild','field','chamber','throne'},'weak'),
- ('sea/river',r"\b(red sea|the sea|the nile|nile river|river bank|by the river|crossed the (sea|river)|shore|boat|ship|sailed)\b",{'sea','camp','wild'},'strong'),
+ ('sea/river',r"\b(red sea|the sea|the nile|nile river|river bank|by the river|crossed the (sea|river)|shore|boat|ship|sailed)\b",{'sea','camp','wild','nile','seacross'},'strong'),
  ('palace weak',r"\b(king|kings|queen|ruler|governor|rule[sd]?|kingdom|royal|servants|steward|banquet|feast|dinner)\b",{'throne','chamber','interior','gate','temple'},'weak'),
  ('indoors weak',r"\b(old|aged|weak|ill|died|death|dying|dead)\b",{'chamber','interior','throne','temple','prison','cave'},'weak'),
 ]
