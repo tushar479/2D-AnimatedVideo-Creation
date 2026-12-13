@@ -49,11 +49,15 @@ BEDS={'wind':wind,'fire':fire,'crickets':crickets,'birds':birds,'waves':waves,'r
 def plan(sc):
     o=sc.get('opt') or {};bg=sc.get('bg');night=o.get('sky')=='night';L={}
     if sc.get('card'):return L
-    outdoor=bg in('camp','desert','field','wild','mountain','gate','sea','night','sinai','tabernacle')
+    outdoor=bg in('camp','desert','field','wild','mountain','gate','sea','night','sinai','tabernacle','nile','seacross','citynight')
     if outdoor:L['wind']=.5 if bg!='sea' else .35
     if night and outdoor:L['crickets']=.9
     elif outdoor and bg in('field','camp','desert','gate') :L['birds']=.6
     if bg=='sea':L['waves']=1.0
+    if bg in('nile','seacross'):L['waves']=.5 if bg=='nile' else .9
+    if bg=='nile' and not night:L['birds']=.5
+    if bg=='citynight':L['crowd']=.15;L['fire']=.3
+    if bg=='palace':L['crowd']=.2;L['fire']=.25;L['wind']=.1
     if sc.get('weather')=='rain':L['rain']=1.0;L.pop('birds',None)
     if sc.get('weather') in('dust','wind'):L['wind']=1.4
     for p in sc.get('props',[]):
