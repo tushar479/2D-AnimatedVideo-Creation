@@ -8,7 +8,8 @@ Own 2D canvas engine for the "Bible in 365 Days" series: 1920x1080 @ 24 fps, Pla
 4. ACTING: `python3 autoact.py dayN.json words.json dayN_act.json --report` adds emotions/gestures from the narration; review with `acttest3.py`; hand-tune key moments with emo()/gest()/gaze().
 5. CHECKS (all must pass): `python3 locqa.py dayN.json placesN.json --lines <dayDir>/data/lines.json` ("location QA: all scenes fit"), `python3 timecheck_sky.py dayN.json words.json` ("0 error(s)": night/day narration vs scene sky), `python3 castqa.py dayN.json` (0 FAIL), `WORDS=<words json> python3 qa13.py dayN.json needsN` (0 failed), `python3 timecheck.py dayN.json words.json` (0 slow), sweep.py, qasheet.py (look at the sheets). Also LOOK at one still of every night scene.
 6. RENDER: `bash mk_full.sh` (builds engine_full.html = engine.html + engine2.js + engine3_night.js, in that order); `/root/ensure_server.sh` running; after rendering check that frame files have new timestamps (a dead server silently reproduces the old video).
-7. DELIVER: upload copy <= 30 MiB, landscape + vertical thumbnails, title/description per claude/youtube-title-description-format.md.
+7. AUDIO: follow rules/audio-rules.md; build the final mix with tools/final_mix.sh (checks the mix automatically).
+7b. DELIVER: upload copy <= 30 MiB, landscape + vertical thumbnails, title/description per claude/youtube-title-description-format.md.
 See CHANGES-2026-11-28.md (places), CHANGES-2026-11-29.md (characters + acting) and CHANGES-2026-12-04.md (night skies).
 
 ## What the engine has now
