@@ -7,10 +7,10 @@ function ephodP(x,y,s,g,t){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fill
  // gold belt
  ctx.fillStyle='#e0b030';rr(-104,-120,208,30,6);ctx.fill();ctx.stroke();
  // shoulder straps + onyx stones with six names each
- for(const sd of [-1,1]){ctx.fillStyle='#e8c040';ctx.beginPath();ctx.moveTo(sd*52,-250);ctx.lineTo(sd*90,-250);ctx.lineTo(sd*84,-300);ctx.lineTo(sd*48,-300);ctx.closePath();ctx.fill();ctx.stroke();
-  const a=g===undefined?1:Math.min(1,g*2);ctx.fillStyle='#1a1a22';ctx.beginPath();ctx.ellipse(sd*66,-322,36,26,0,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#e8c040';ctx.beginPath();ctx.ellipse(sd*66,-322,40,30,0,0,7);ctx.globalAlpha=.0;ctx.fill();ctx.globalAlpha=1;
-  ctx.strokeStyle='#f0d070';ctx.lineWidth=2.4;for(let k=0;k<6;k++){ctx.beginPath();ctx.moveTo(sd*66-22,-336+k*6.4);ctx.lineTo(sd*66-22+30+(k%3)*4,-336+k*6.4);ctx.stroke()}ctx.strokeStyle=OUT;ctx.lineWidth=4;
-  const sp=.5+.5*Math.sin(t*3+sd);ctx.fillStyle=`rgba(255,255,255,${.25+.4*sp})`;ctx.beginPath();ctx.arc(sd*66+16,-332,4,0,7);ctx.fill()}
+ for(const sd of [-1,1]){ctx.fillStyle='#e8c040';ctx.strokeStyle=OUT;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(sd*40,-250);ctx.lineTo(sd*92,-250);ctx.lineTo(sd*86,-282);ctx.lineTo(sd*44,-282);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#1a1a22';ctx.beginPath();ctx.ellipse(sd*66,-292,38,20,0,0,7);ctx.fill();ctx.stroke();
+  ctx.strokeStyle='#f0d070';ctx.lineWidth=2.2;for(let k=0;k<6;k++){ctx.beginPath();ctx.moveTo(sd*66-24+(k%2)*3,-302+k*4);ctx.lineTo(sd*66+22-(k%3)*4,-302+k*4);ctx.stroke()}ctx.strokeStyle=OUT;ctx.lineWidth=4;
+  const sp=.5+.5*Math.sin(t*3+sd);ctx.fillStyle=`rgba(255,255,255,${.25+.4*sp})`;ctx.beginPath();ctx.arc(sd*66+18,-298,3.5,0,7);ctx.fill()}
  ctx.restore()}
 function breastP(x,y,s,g,t){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='rgba(40,20,0,.2)';ell(0,6,130,10);
  ctx.fillStyle='#e8c040';ctx.strokeStyle=OUT;ctx.lineWidth=4;rr(-130,-310,260,320,14);ctx.fill();ctx.stroke();ctx.fillStyle='#f4ecd8';rr(-114,-294,228,288,10);ctx.fill();ctx.stroke();
