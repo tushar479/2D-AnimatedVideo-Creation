@@ -54,3 +54,46 @@ def throw_arc(char_x,face,s,t_rel,land,y_feet=925,dur=.65,hand=(325,-355),peak=9
     d=1 if face>=0 else -1;x0=char_x+d*hand[0]*s;y0=y_feet+hand[1]*s
     xs=[[0,round(x0,1)],[t_rel,round(x0,1)],[t_rel+dur,land[0]]];ys=[[0,round(y0,1)],[t_rel,round(y0,1)],[t_rel+dur*.4,round(min(y0,land[1])-peak,1)],[t_rel+dur,land[1]]]
     return xs,ys
+
+# ---- engine 13 helpers (2026-12-16): company for solo scenes ----
+_MIRROR={'anger':'fear','rage':'fear','shock':'shock','plead':'worry','resolve':'hope','grief':'grief','shame':'worry','fear':'fear','awe':'awe','joy':'joy','relief':'relief','love':'joy','worry':'worry','hope':'hope'}
+def _mir(main_emo,delay,k,r):
+    out=[]
+    for e in main_emo or [[0,'worry',1]]:
+        t,n=e[0],e[1];kk=(e[2] if len(e)>2 else 1)*k
+        out.append([round(t+delay+r.uniform(0,.35),2),_MIRROR.get(n,n) if n!='none' else 'none',round(min(1,kk),2)])
+    return out
+def witness(main,n=3,side=1,gap=150,s0=.6,y0=880,kind='watch',seed=5,delay=.45,k=.75,off=300,fixed=None):
+    """n background onlookers beside/behind `main` (an actor dict from A/P/MOn...). They face and look at the main actor and mirror its emotions
+    with a delay (anger -> fear, plead -> worry, resolve -> hope ...), so a one-person scene has people reacting to it.
+    kind: 'watch' (standing), 'sit' (seated).  main['x'] must be a number or an x-keyframe list."""
+    import random
+    r=random.Random(seed);mx=main['x'] if not isinstance(main['x'],list) else main['x'][0][1]
+    xs=[min(max(mx+side*(off+gap*i)+r.uniform(-25,25),110),1810) for i in range(n)]
+    ex=crowdx(A,min(xs)-20,max(xs)+20,n=n,rows=2 if n>3 else 1,y0=y0,s0=s0,face=.6*(-side),seed=seed,kids=0)
+    for i,d in enumerate(ex):
+        d['x']=round(xs[i%len(xs)],1) if not isinstance(d['x'],list) else d['x'];d['face']=round(.6*(-side),2)
+        d['gaze']=[[0,main['char']]];d['emo']=_mir(main.get('emo') if isinstance(main.get('emo'),list) else None,delay,k,r)
+        d['noeyes']=1
+        if kind=='sit':d['sit']=[[0,1]]
+    return ex
+def followers(main,n=2,off=190,lag=.5,side=-1,seed=7,k=.6):
+    """n people who walk behind `main` along the same x path (delayed by `lag` s each), with mirrored emotions."""
+    import random
+    r=random.Random(seed);ex=[]
+    xl=main['x'] if isinstance(main['x'],list) else [[0,main['x']]]
+    for i in range(n):
+        nm='xa%d'%r.randint(0,59)
+        xk=[[round(t+lag*(i+1),2),round(x+side*off*(i+1),1)] for t,x in xl]
+        d=A(nm,s=round(main.get('s',1)*.92,3),y=main.get('y',925)+10*(i+1),x=xk,face=main.get('face',.9),amp=.8,lin=['x'],seed=round(r.uniform(0,9),2))
+        d['emo']=_mir(main.get('emo') if isinstance(main.get('emo'),list) else None,lag*(i+1),k,r);d['gaze']=[[0,'cam']];ex.append(d)
+    return ex
+def companion(main,char,dx=-230,delay=.4,k=.7,face=None,**kw):
+    """a named companion standing (or walking, if main's x is a keyframe list) beside `main`, looking at it and mirroring its emotions."""
+    import random
+    r=random.Random(len(char)*13)
+    xl=main['x'] if isinstance(main['x'],list) else None
+    x=[[t,round(v+dx,1)] for t,v in xl] if xl else round(main['x']+dx,1)
+    d=A(char,s=round(main.get('s',1)*.95,3),y=main.get('y',925)+6,x=x,face=face if face is not None else main.get('face',.7),seed=round(r.uniform(0,9),2),**kw)
+    if xl:d['amp']=.8;d['lin']=['x']
+    d['emo']=_mir(main.get('emo') if isinstance(main.get('emo'),list) else None,delay,k,r);d['gaze']=[[0,main['char']]];return d
