@@ -1,0 +1,1 @@
+N=[(4,'aaron',0,'char:aaron'),(5,'earrings',0,'prop:earrings'),(5,'fire',0,'prop:flame'),(5,'calf',0,'prop:calf'),(6,'altar',0,'prop:altar'),(8,'tablets',0,'prop:tablets'),(9,'broke',0,'prop:brokentab'),(10,'powder',0,'prop:powder'),(13,'pillar',0,'prop:cpillar'),(15,'cleft',0,'prop:cleft'),(17,'moses',0,'char:mosesOld'),(18,'veil',0,'prop:veil')]
