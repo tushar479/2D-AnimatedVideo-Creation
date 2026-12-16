@@ -24,7 +24,7 @@ def AAr(x=700,face=.7,*ds,s=1.0,**k):
 def JO(x,face=.6,*ds,s=.95,**k):
     d=dict(merge(*ds)) if ds else {};d.update(k);return P('servant2',x,s=s,face=face,**d)
 def TK(c,k,line,w0,w1,nth=0):  # scene-local talk interval from words
-    return [[round(at(line,w0)-c[k],3),round(at(line,w1,nth)+.25-c[k],3)]]
+    return [[round(at(line,w0),3),round(at(line,w1,nth)+.25,3)]]
 def cro(x0,x1,n=10,rows=3,y0=830,s0=.62,face=.5,seed=3,**k):return crowdx(A,x0,x1,n=n,rows=rows,y0=y0,s0=s0,face=face,seed=seed,**k)
 CAMPD={'sky':'day','sx':1500,'oakx':-3000,'tentx':-3000}
 CAMPS={'sky':'sunset','sx':1000,'sy':520,'oakx':-3000,'tentx':-3000}
@@ -91,7 +91,7 @@ SS(c,1,bg='camp',opt=CAMPN,grade='glory',props=[{'t':'flame','x':1150,'y':930,'s
 SS(c,2,bg='camp',opt=CAMPD,props=[PWD(1150,1.7),LB(c,2,'GROUND IT TO POWDER',1.4)],actors=[MOn(640,.6,emo(.2,'anger',1),gaze(.3,1150),gest(.6,'rub',1.6),y=915,s=1.1)])
 SS(c,3,bg='nile',opt={'sky':'day'},props=[LB(c,3,'SCATTERED IT ON THE WATER',1.15),PWD(900,1.2,[[0,.3],[2,1]])],actors=[MOn(520,.6,emo(.2,'anger',1),gest(.5,'sweep',1.6),y=915,s=1.1)])
 SS(c,4,bg='camp',opt=CAMPS,props=[LB(c,4,'"WHAT DID THESE PEOPLE DO TO YOU?"',0.9)],actors=[MOn(640,.7,emo(.2,'anger',1),gaze(.3,'Aaron'),gest(.5,'point',1.6),y=915,s=1.1,talk=TK(c,4,10,'then','you')),AAr(1100,-.7,emo(.3,'fear',1),gaze(.3,'down'))])
-SS(c,5,bg='camp',opt=CAMPS,props=[LB(c,5,'"OUT CAME THIS CALF!"',1.4)],actors=[MOn(640,.7,emo(.2,'anger',1),y=915,s=1.1),AAr(1100,-.7,emo(.2,'shame',1),gest(.4,'shrug',1.4),talk=TK(c,5,10,'threw','calf'))])
+SS(c,5,bg='camp',opt=CAMPS,props=[LB(c,5,'"OUT CAME THIS CALF!"',1.4)],actors=[MOn(640,.7,emo(.2,'anger',1),y=915,s=1.1),AAr(1100,-.7,emo(.2,'shame',1),gest(.4,'shrug',1.4),talk=TK(c,5,10,'threw','calf',1))])
 # ---- L11 who is on the Lord's side
 c=cu(11,'who','come','that','sin')
 SS(c,0,bg='camp',opt=CAMPS,props=[LB(c,0,'AT THE GATE OF THE CAMP',1.15)],actors=cro(100,700,n=6,rows=2,y0=860,s0=.7,face=.5,seed=26,react=(.3,'worry'))+[MOn(1100,-.2,emo(.3,'resolve',1),y=915,s=1.15)])

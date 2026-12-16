@@ -25,3 +25,32 @@ def crowdx(A,x0,x1,n=14,rows=3,y0=830,dy=44,s0=.6,ds=.2,face=.5,seed=1,mood=None
                 t=hands_up+r.uniform(0,1.2);d['aw']=[[0,0],[t,0],[t+.5,1]];d['armN']=[[t+.5,[105+r.randint(-10,14),-250+r.randint(-14,8)]]];d['armF']=[[t+.5,[-100+r.randint(-14,10),-250+r.randint(-14,8)]]]
             d.update(kw);out.append(A(nm,**d))
     return out
+
+# ---- engine 12 helpers (2026-12-15) ----
+import re as _re
+_SAYV={'said','asked','begged','answered','prayed','called','cried','shouted','replied','told','whispered'}
+def TQ(c,k,line,who=None):
+    """talk intervals (ABSOLUTE narration seconds, what a.talk wants) for quoted speech in `line` that overlap scene k (window c[k]..c[k+1]).
+    A quote starts after "said," / "asked," / "called out," ... and ends at the next . ? !  `who`: only quotes whose speech verb is preceded by this word (e.g. 'aaron')."""
+    ws=[w for w in WJ if w['line']==line];out=[];i=0
+    norm=lambda t:_re.sub(r"[^a-z']","",t.lower())
+    while i<len(ws):
+        v=norm(ws[i]['w']);m=None
+        if v in _SAYV:
+            for q in range(i,min(i+5,len(ws))):
+                if ws[q]['w'].endswith(','):m=q;break
+                if q>i and norm(ws[q]['w']) in _SAYV:break
+        if m is not None and who and not any(norm(ws[j]['w'])==who for j in range(max(0,i-3),i)):m=None
+        if m is not None and m+1<len(ws):
+            j=m+1;st=ws[j]['s'];e=j
+            while e<len(ws)-1 and not _re.search(r"[.?!]$",ws[e]['w']):e+=1
+            out.append([round(st,3),round(ws[e]['e']+.1,3)]);i=e
+        i+=1
+    a,b=c[k],c[k+1]
+    return [[max(s,a),min(e,b)] for s,e in out if e>a and s<b]
+def throw_arc(char_x,face,s,t_rel,land,y_feet=925,dur=.65,hand=(325,-355),peak=90):
+    """prop x/y keyframes for something thrown by an actor at char_x (facing `face`>0 right) starting at its hand at t_rel; pair with prop attach t1=t_rel.
+    land=(x,y). Returns (xkeys,ykeys) scene-local."""
+    d=1 if face>=0 else -1;x0=char_x+d*hand[0]*s;y0=y_feet+hand[1]*s
+    xs=[[0,round(x0,1)],[t_rel,round(x0,1)],[t_rel+dur,land[0]]];ys=[[0,round(y0,1)],[t_rel,round(y0,1)],[t_rel+dur*.4,round(min(y0,land[1])-peak,1)],[t_rel+dur,land[1]]]
+    return xs,ys
