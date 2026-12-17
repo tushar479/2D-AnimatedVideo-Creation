@@ -33,7 +33,7 @@ def run(lines_f,day_f,out=None):
         for place,rx,ok,st in RULES:
             m=re.search(rx,txt)
             if not m:continue
-            if bg in ok:
+            if bg in ok or (place=='temple' and bg=='camp' and (pt&{'tabframe','courtyard','glorycloud'})):
                 if st=='strong' and place in('throne hall','prison','temple','bedroom'):plan.append({'from':round(t0,2),'to':round(t1,2),'bg':sorted(ok),'why':f"auto: narration has '{m.group(0)}'"})
                 continue
             msg=f"scene {i} t={t0:.1f}-{t1:.1f} bg={bg}: narration says '{m.group(0)}' -> expected {sorted(ok)} ({place})"

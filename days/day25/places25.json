@@ -1,0 +1,37 @@
+{
+ "indoor": [],
+ "scenes": [
+  {
+   "from": 37.6,
+   "to": 40.7,
+   "bg": [
+    "camp"
+   ],
+   "why": "the tabernacle stood in the middle of the camp; scene shows the tabernacle prop in the camp"
+  },
+  {
+   "from": 171.1,
+   "to": 174.7,
+   "bg": [
+    "camp"
+   ],
+   "why": "the tabernacle stood in the middle of the camp; scene shows the tabernacle prop in the camp"
+  },
+  {
+   "from": 213.4,
+   "to": 216.6,
+   "bg": [
+    "camp"
+   ],
+   "why": "the tabernacle stood in the middle of the camp; scene shows the tabernacle prop in the camp"
+  },
+  {
+   "from": 229.6,
+   "to": 232.6,
+   "bg": [
+    "camp"
+   ],
+   "why": "the tabernacle stood in the middle of the camp; scene shows the tabernacle prop in the camp"
+  }
+ ]
+}
