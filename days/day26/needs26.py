@@ -1,0 +1,1 @@
+N=[(4,'burnt',0,'prop:baltar'),(4,'animal',0,'prop:lamb'),(5,'smoke',0,'prop:baltar'),(6,'doves',0,'prop:doves'),(7,'flour',0,'prop:wheat'),(7,'oil',0,'prop:jar'),(7,'frankincense',0,'prop:incense'),(7,'bread',0,'prop:bread'),(7,'salt',0,'prop:saltbowl'),(12,'ashes',0,'prop:ashpan'),(11,'fire',0,'prop:baltar'),(9,'priest',0,'char:aaron'),(6,'poor',0,'char:servant2')]
