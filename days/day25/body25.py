@@ -79,7 +79,7 @@ SS(c,3,bg='camp',opt=CD,props=[LB(c,3,'THEY WOULD TEACH OTHERS',1.3)],actors=[BZ
 c=cu(8,'then','so','they')
 SS(c,0,bg='camp',opt=CD,props=[EAR(1100,1.6,1),LN(1550,1.3),PR('yarns',800,930,1.2,1),LB(c,0,'DAY AFTER DAY, MORE GIFTS',1.2)],actors=[walkA('hebWorker',1900,1350,.1,2.8,s=.85,y=895,face=-.9),walkA('hebMother',1950,1450,.5,3.0,s=.85,y=912,face=-.9),walkA('thinMan',2000,1300,.9,3.2,s=.85,y=925,face=-.9)])
 SS(c,1,bg='camp',opt=CD,props=[EAR(1500,1.4,1),LN(1750,1.0),LB(c,1,'"THE PEOPLE ARE BRINGING MORE THAN ENOUGH"',0.78)],actors=[BZ(520,.5,emo(.2,'worry',1),gest(.5,'present',1.6),talk=TQ(c,1,8)),OH(330,.6,emo(.3,'worry',1),gaze(.3,'mosesOld')),MOn(880,-.5,emo(.3,'shock',1),gaze(.3,620),y=915,s=1.1)])
-SS(c,2,bg='camp',opt=CD,props=[LB(c,2,'"NO ONE IS TO BRING ANY MORE!"',1.0)],actors=[MOn(880,-.4,emo(.2,'resolve',1),gest(.4,'handsup',1.6),y=915,s=1.15,talk=TKs(8,'no','more')),BZ(520,.5,emo(.5,'relief',1),gaze(.3,1000))]+witness(MOn(880,-.4),n=3,side=-1,off=560,gap=110,s0=.62,seed=9))
+SS(c,2,bg='camp',opt=CD,props=[LB(c,2,'"NO ONE IS TO BRING ANY MORE!"',1.0)],actors=[MOn(880,-.4,emo(.2,'resolve',1),gest(.4,'handsup',1.6),y=915,s=1.15,talk=TKs(8,'no','more',1)),BZ(520,.5,emo(.5,'relief',1),gaze(.3,1000))]+witness(MOn(880,-.4),n=3,side=-1,off=560,gap=110,s0=.62,seed=9))
 SS(c,3,bg='camp',opt=CD,grade='joy',props=[EAR(900,1.8,1),LN(1350,1.4),LB(c,3,'THEY HAD GIVEN SO MUCH THEY WERE TOLD TO STOP',0.8)],actors=cro(100,700,n=6,rows=2,y0=860,s0=.7,face=.5,seed=16,react=(.3,'joy'),grp={'k':'cheer','t0':.4,'t1':6,'amp':.4,'period':.9},focus=1100)+[P('hebMother',1650,face=-.5,y=905,**merge(emo(.4,'joy',1)))])
 # ---- L9 curtains, frame, covering
 c=cu(9,'in','they','covering')

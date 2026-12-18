@@ -1,6 +1,6 @@
 /* ===== engine12_actions.js (2026-12-15): physical actions and turn-taking. Loaded after engine11.
  1. a.do=[[t0,kind,dur]]  kinds: throw (release at 46%), lift, grind, scatter, slam, shove, tear.  CIN.ACT[kind].rel = release fraction.
- 2. prop.attach={char,hand:'N'|'F',t0,t1,dx,dy,rot}  the prop is drawn in the actor's hand while t0<=t<=t1 (any prop type), then reverts to its own x/y keys (e.g. a throw arc).
+ 2. prop.attach={char(or id: matches actor.id, use when two actors share a char),hand:'N'|'F',t0,t1,dx,dy,rot}  the prop is drawn in the actor's hand while t0<=t<=t1 (any prop type), then reverts to its own x/y keys (e.g. a throw arc).
  3. PAIR moves: confront (point vs defend), grab (hold and shake), shove2 (push, partner staggers).
  4. sc.dialogue=[[t0,t1,'char'],...] (scene-local seconds): speaker's mouth+hand gestures run, listeners look at the speaker.
  ===== */
@@ -35,7 +35,7 @@ limb=function(...g){const r=_limb.apply(this,g);LH.push({h:r,M:ctx.getTransform(
 const _as=actorState;actorState=function(a,t,sc){const R=_as(a,t,sc);R.__a=a;R.__sc=sc;R.__t=t;return R};
 const _pe=person;
 person=function(o,p){LH=[];_pe(o,p);const sc=p.__sc,a=p.__a;if(!sc||!a||LH.length<2)return;const t=p.__t;
- for(const pr of sc.props||[]){const at=pr.attach;if(!at||at.char!==a.char||t<at.t0||t>at.t1)continue;
+ for(const pr of sc.props||[]){const at=pr.attach;if(!at||(at.id!==undefined?at.id!==a.id:at.char!==a.char)||t<at.t0||t>at.t1)continue;
   const hh=at.hand==='F'?LH[0]:LH[LH.length-1],fs=hh.M.a<0?-1:1;
   ctx.save();ctx.setTransform(hh.M);ctx.translate(hh.h[0]+(at.dx||0),hh.h[1]+(at.dy||0));if(fs<0)ctx.scale(-1,1);ctx.rotate((at.rot||0)*(fs<0?-1:1));
   const st=propState(pr,t);window.__ATT=pr;try{drawProp(pr,{x:0,y:0,s:(st.s||1)/(p.s||1),g:st.g,a:st.a===undefined?1:st.a,fire:st.fire,face:fs,mv:st.mv,ph:st.ph},t)}finally{window.__ATT=null;ctx.restore()}}};

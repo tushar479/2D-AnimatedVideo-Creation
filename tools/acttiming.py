@@ -15,6 +15,7 @@ for si,sc in enumerate(day['scenes']):
     n0=sc.get('n0',sc['t0']);a0,a1=n0,n0+sc['dur']
     for a in sc.get('actors',[]):
         for iv in a.get('talk',[]) if isinstance(a.get('talk'),list) else []:
+            if iv[1]<=iv[0]:print(f"TALK-REVERSED scene {si} {a['char']} talk {iv} (end before start: wrong word occurrence)");bad+=1;continue
             if iv[1]<a0-.05 or iv[0]>a1+.05:print(f"TALK-OUTSIDE scene {si} {a['char']} talk {iv} not in narration window {a0:.1f}-{a1:.1f}");bad+=1
     acts=[]
     for a in sc.get('actors',[]):
