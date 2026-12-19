@@ -70,8 +70,8 @@ SS(c,1,bg='camp',opt=CD,props=[AL(1250,1.5),LB(c,1,'THE BURNT OFFERING',1.5)],ac
 SS(c,2,bg='camp',opt=CD,props=[LAMB(900,1.25),LB(c,2,'A PERFECT ANIMAL, WITHOUT FAULT',1.0)],actors=[W('thinMan',560,.6,emo(.3,'resolve',1),gaze(.3,900),s=.95),AAr(1300,-.6,emo(.4,'resolve',1),gaze(.3,900),gest(.7,'point',1.4),s=1.0)])
 # ---- L5 hand on head, smoke
 c=cu(5,'accepted','whole','smoke')
-SS(c,0,bg='camp',opt=CD,props=[LAMB(900,1.25),LB(c,0,'HE LAID HIS HAND ON ITS HEAD',1.1)],actors=[W('thinMan',620,.6,emo(.2,'shame',1),gaze(.3,900),gest(.6,'reach',2.0),s=.95),AAr(1250,-.6,emo(.4,'love',1),gaze(.3,'thinMan'),s=1.0)])
-SS(c,1,bg='camp',opt=CG,grade='joy',props=[LAMB(900,1.25),LB(c,1,'ACCEPTED, TO MAKE PEACE WITH GOD',1.0)],actors=[W('thinMan',620,.6,emo(.2,'relief',1),gaze(.3,900),gest(.6,'chest',1.6),s=.95),AAr(1250,-.6,emo(.4,'love',1),gaze(.3,'thinMan'),s=1.0)])
+SS(c,0,bg='camp',opt=CD,props=[LAMB(640,1.25),LB(c,0,'HE LAID HIS HAND ON ITS HEAD',1.1)],actors=[W('thinMan',840,-.6,emo(.2,'reverence',1),gaze(.3,'down'),s=.95,do=[[.9,'touch',3.9,{'px':730,'py':764}]]),AAr(1300,-.6,emo(.4,'compassion',1),gaze(.3,'thinMan'),s=1.0)])
+SS(c,1,bg='camp',opt=CG,grade='joy',props=[LAMB(640,1.25),LB(c,1,'ACCEPTED, TO MAKE PEACE WITH GOD',1.0)],actors=[W('thinMan',840,-.6,emo(.2,'gratitude',1),gaze(.3,'down'),s=.95,do=[[0,'touch',1.2,{'px':730,'py':764}]]),AAr(1300,-.6,emo(.4,'quietjoy',1),gaze(.3,'thinMan'),s=1.0)])
 SS(c,2,bg='camp',opt=CD,props=[AL(1200,1.6),LB(c,2,'THE WHOLE OFFERING GIVEN TO THE LORD',0.9)],actors=[AAr(880,.6,emo(.3,'awe',1),gaze(.3,1200),gest(.6,'open2',2.0),s=1.0),W('thinMan',520,.6,emo(.4,'awe',1),gaze(.3,1200))])
 SS(c,3,bg='camp',opt=CG,grade='glory',props=[AL(1200,1.6),LB(c,3,'THE SMOKE ROSE, A SWEET SMELL TO THE LORD',0.85)],actors=cro(100,800,n=7,rows=2,y0=850,s0=.68,face=.6,seed=24,react=(.4,'awe'),focus=1200)+[AAr(900,.6,emo(.3,'awe',1),gaze(.3,'up'),s=1.0)])
 # ---- L6 the poor
