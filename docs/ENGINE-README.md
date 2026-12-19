@@ -37,3 +37,6 @@ See CHANGES-2026-11-28.md (places), CHANGES-2026-11-29.md (characters + acting) 
 ## History (short)
 - 11-24: moods, talking mouth, camera narr_cut, action checks. 11-25: label dodge, idle sway. 11-26: new hands, arm IK cap, lighting/shadows, auto-framing, cards, aligner; act() listener eye-lines; grip codes; hand-pose beats. 11-27: label fix, Day 14 re-render. 11-28: finger fix, chamber/throne, location QA. 11-29: new places (prison, temple, sea, cave), pointing fix, auto location check, character variety, acting layer v2. 12-04: night skies (engine3_night.js), time-of-day check.
 - Limits: 2D ceiling ~8/10; checkers prove visibility, place fit and cast fit, not artistic quality: always look at stills.
+
+## Publish step (required)
+Before delivery run `bash tools/publish_day.sh NN` (needs `days/dayNN/metaNN.json`, copy `days/day26/meta26.json`). It builds thumbnails, `youtubeNN.md`, `shortsNN.md` and must report 0 FAIL. Rules: `rules/youtube-rules.md`.

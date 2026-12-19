@@ -1,3 +1,5 @@
+# SUPERSEDED on 2026-12-19 by rules/youtube-rules.md (search-first title, chapters, mobile thumbnail). Kept for history.
+
 # YouTube title and description format (Bible in 365 Days)
 
 Reference: Day 9, approved by the user. Use this exact layout for every day.

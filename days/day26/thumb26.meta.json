@@ -1,0 +1,21 @@
+{
+ "landscape": {
+  "size": [
+   1280,
+   720
+  ],
+  "headline_px_1280": 100
+ },
+ "vertical": {
+  "size": [
+   1080,
+   1920
+  ],
+  "headline_px": 132
+ },
+ "headline": [
+  "A WAY BACK",
+  "TO GOD"
+ ],
+ "badge_small": true
+}

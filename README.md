@@ -5,3 +5,6 @@ Own 2D canvas engine (1920x1080, 24 fps) rendered with Playwright + ffmpeg.
 - `days/`: per-day script, scene plan, places and YouTube copy.
 - `rules/`: camera, cast/acting, scene-setting and title/description rules. `docs/`: change notes.
 Large media (frames, audio, mp4) are not stored here.
+
+## Publish step (required)
+Before delivery run `bash tools/publish_day.sh NN` (needs `days/dayNN/metaNN.json`, copy `days/day26/meta26.json`). It builds thumbnails, `youtubeNN.md`, `shortsNN.md` and must report 0 FAIL. Rules: `rules/youtube-rules.md`.
