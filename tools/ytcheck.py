@@ -34,5 +34,14 @@ if sp:
     L=json.load(open(sp))['lines'];f=L[0]['text'];w=len(f.split());first=re.split(r'(?<=[.?!])\s',f)[0]
     chk('?' in f,'script line 1 is a question / story gap',f[:80]);chk(w<=35,'script line 1 <= 35 words',str(w));chk(len(first.split())<=22,'first sentence <= 22 words',str(len(first.split())))
     kw=meta.get('keyword','').lower();chk(kw and any(kw in L[i]['text'].lower() for i in range(min(4,len(L)))),f'story keyword "{kw}" said in the first 4 lines')
+rp=os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])),f'research{n}.json')
+if n>=27 or os.path.exists(rp):
+    import subprocess;ok=subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'research_day.py'),'check',str(n)],capture_output=True,text=True)
+    chk(ok.returncode==0,'trend research done and complete (tools/research_day.py)',ok.stdout.strip().replace('\n',' '))
+    if os.path.exists(rp):
+        r=json.load(open(rp));ph=[x.lower() for x in r.get('search_phrases',[])]
+        chk(any(w in title.lower() for x in ph for w in x.split() if len(w)>4),'title uses a researched search phrase',title)
+        chk(r.get('chosen_script_hook','')[:25].lower() in (json.load(open(sp))['lines'][0]['text'].lower() if sp else '') or not sp,'script line 1 matches the researched hook',warn=True)
+else:chk(False,'trend research (legacy day, optional)',warn=True)
 for r,nm,d in res:print(f'{r:4} {nm}'+(f'  [{d}]' if d and r!='PASS' else ''))
 f=sum(1 for r in res if r[0]=='FAIL');print(f'\nytcheck: {sum(1 for r in res if r[0]=="PASS")} pass, {sum(1 for r in res if r[0]=="WARN")} warn, {f} FAIL');sys.exit(1 if f else 0)

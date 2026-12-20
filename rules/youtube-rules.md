@@ -35,3 +35,14 @@ Supersedes `youtube-title-description-format.md` (the Day 9 layout). Enforced by
 - Retitle/replace the thumbnail of videos with CTR < 2% after 500 impressions.
 ## Workflow
 1. Write `days/dayNN/metaNN.json` (see days/day26/meta26.json). 2. `bash tools/publish_day.sh NN` builds thumbnails + youtubeNN.md + shortsNN.md and runs ytcheck. 3. Fix every FAIL. 4. Deliver.
+
+
+## Step 0 – trend research BEFORE the script (required from Day 27)
+Goal: every video should be what people are already searching/watching for these chapters, told in a way the top results are not.
+1. `python3 tools/research_day.py init NN "<Book chapters>" "<topic words>"` – creates `days/dayNN/researchNN.json` and lists the searches.
+2. Run them with WebSearch (free). vidIQ youtube_search/outliers only with the user's yes (credits). Look at YouTube results for: what ranks, view counts vs age (outliers = demand), length, title wording, thumbnail style, comments/questions.
+3. Fill the file: >=5 top videos with why_it_works, >=3 search phrases, >=2 questions people ask, >=1 gap competitors miss, the chosen angle, title hook, script hook, >=3 chapter events that MUST be covered, >=3 source URLs, date checked.
+4. Rules for using it: copy the *demand* (phrases, questions, angle type), never a competitor's script, title or thumbnail. Stay faithful to the chapters; trends choose the angle and hook, not the facts. If a trend conflicts with scripture or the channel's tone, skip it.
+5. Then write the script (line 1 = the researched hook as a question), the title (must contain a researched search phrase) and Shorts.
+6. `ytcheck` fails the day if the research is missing or incomplete (warn only for legacy days <= 26).
+Note: trends are a snapshot; re-check if the video is delayed more than ~2 weeks.

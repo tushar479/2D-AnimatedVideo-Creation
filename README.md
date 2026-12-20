@@ -8,3 +8,5 @@ Large media (frames, audio, mp4) are not stored here.
 
 ## Publish step (required)
 Before delivery run `bash tools/publish_day.sh NN` (needs `days/dayNN/metaNN.json`, copy `days/day26/meta26.json`). It builds thumbnails, `youtubeNN.md`, `shortsNN.md` and must report 0 FAIL. Rules: `rules/youtube-rules.md`.
+
+Trend research: before scripting run `python3 tools/research_day.py init NN "Book a-b" "topic"` and fill it (see rules/youtube-rules.md Step 0). ytcheck enforces it from Day 27.
