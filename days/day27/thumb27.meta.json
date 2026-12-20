@@ -1,0 +1,21 @@
+{
+ "landscape": {
+  "size": [
+   1280,
+   720
+  ],
+  "headline_px_1280": 111
+ },
+ "vertical": {
+  "size": [
+   1080,
+   1920
+  ],
+  "headline_px": 172
+ },
+ "headline": [
+  "STRANGE",
+  "FIRE"
+ ],
+ "badge_small": true
+}

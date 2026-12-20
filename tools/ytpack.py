@@ -14,7 +14,7 @@ DESCRIPTION:
 
 {m['hook_question']} {m['summary']}
 
-📖 Scripture: {m['range']} (KJV)
+📖 Scripture: {m['range']}{(' ('+m.get('version','KJV')+')') if m.get('version','KJV') else ''}
 ✨ Key verse: “{m['key_verse']}” ({m['key_ref']})
 
 3 takeaways:

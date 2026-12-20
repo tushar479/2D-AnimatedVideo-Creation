@@ -1,0 +1,1 @@
+N=[(4,'washed',0,'prop:laver'),(4,'gold',0,'prop:goldplate'),(5,'oil',0,'prop:jar'),(8,'fire',0,'prop:baltar'),(9,'censer',0,'prop:pot'),(13,'wine',0,'prop:cup'),(14,'goat',0,'prop:sheep'),(9,'nadab',0,'char:reuben'),(9,'abihu',0,'char:judah'),(7,'aaron',0,'char:aaron'),(11,'moses',0,'char:mosesOld')]
