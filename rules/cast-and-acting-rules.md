@@ -29,3 +29,6 @@ On Day 16: 26 acting words found, 34 beats added, qa13 0 of 62 fail.
 
 ## 5. Tests
 `acttest.py emo|gest out.jpg [char] [T]` all emotions / gestures on one char; `acttest2.py scene.json out.jpg t1,t2,..` strip of a scene JSON; `acttest3.py day.json words.json out.jpg sceneIdx t1,t2,..` strip from a built day (served from /root/proto).
+
+## 6. Named people must look different (Day 27 lesson)
+When 2+ named people share a scene (sons, brothers, disciples, priests), each must differ from every other in at least 3 of: height/build (`h`,`w`), skin tone, hair colour, beard (none / short / long, colour), robe or sash colour. Never give one shared costume to several named people: define a per-person LOOK table (see `LOOK` in `days/day27/body27.py`) and merge it into `costume`. After building, look at the scenesheet of every scene with 2+ named people and ask "could I tell them apart in a thumbnail-sized frame?". Day 27's first render dressed Nadab, Abihu, Eleazar and Ithamar identically; the user caught it.

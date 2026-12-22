@@ -51,13 +51,18 @@ def W(ch,x,face=.5,*ds,s=.95,y=915,**k):
     d=dict(merge(*ds)) if ds else {};d.update(k);return P(ch,x,s=s,y=y,face=face,**d)
 # ---- Day 27 specifics
 PC={'robe':'#f4efe2','robe2':'#d8d0b8','mitre':'#f4efe2','sash':'#2a4a9a','sash2':'#1f3a7a','belt':'#2a4a9a'}
+LOOK={'reuben':dict(sash='#a8242a',sash2='#7e1a20',belt='#a8242a',h=1.05,w=1.0,skin='#d9a070',beard='long',hair='#1e140c',beardC='#1e140c'),
+ 'judah':dict(sash='#6a3a8a',sash2='#4e2a6a',belt='#6a3a8a',h=.99,w=.9,skin='#e8b88a',beard='',hair='#6a4224',brow='#6a4224'),
+ 'b3':dict(sash='#2a4a9a',sash2='#1f3a7a',belt='#2a4a9a',h=.97,w=1.14,skin='#b27c4c',beard='long',hair='#3a3a3c',beardC='#4a4a4c',brow='#3a3a3c'),
+ 'b4':dict(sash='#2f7a4a',sash2='#235a38',belt='#d8b050',h=.9,w=.88,skin='#d6a06e',beard='',hair='#7a3a1c',brow='#7a3a1c')}
 def PRI(ch,x,face=.6,*ds,s=1.0,y=Y,**k):
-    d=dict(merge(*ds)) if ds else {};d.update(k);d['costume']=PC;return P(ch,x,s=s,y=y,face=face,**d)
+    d=dict(merge(*ds)) if ds else {};d.update(k);d['costume']=dict(PC,**LOOK.get(ch,{}));return P(ch,x,s=s,y=y,face=face,**d)
 NAD=lambda x,face=.6,*ds,**k:PRI('reuben',x,face,*ds,**k)
 ABI=lambda x,face=.6,*ds,**k:PRI('judah',x,face,*ds,**k)
 ELE=lambda x,face=.6,*ds,**k:PRI('b3',x,face,*ds,**k)
 ITH=lambda x,face=.6,*ds,**k:PRI('b4',x,face,*ds,**k)
-SLP=lambda x,ch='reuben',s=1.0,y=935:PR('sleeper',x,y,s,1,col=dict({'skin':'#d9a070','hair':'#2a1c12','short':1,'beard':'short','beardC':'#2a1c12','brow':'#2a1c12'},**PC),noz=1)
+SLP=lambda x,ch='reuben',s=1.0,y=935:PR('sleeper',x,y,s,1,col=dict(dict(CASTBASE[ch]),**dict(PC,**LOOK[ch])),noz=1)
+CASTBASE={'reuben':{'short':1,'brow':'#2a1c12'},'judah':{'short':1,'brow':'#2a1c12'}}
 CEN=lambda x,s=1.1,y=930,fire=1:PR('pot',x,y,s,1,fire=fire)
 FL=lambda x,s=1.6,y=930,fire=1:PR('flame',x,y,s,1,fire=fire)
 GP=lambda x,s=1.6,y=930:PR('goldplate',x,y,s,1)
@@ -117,7 +122,7 @@ SS(c,3,bg='camp',opt=CN,grade='glory',props=[CEN(900,1.5,930,1),LB(c,3,'STRANGE 
 # ---- L10 the fire falls
 c=cu(10,'burned','same')
 SS(c,0,bg='camp',opt=CN,grade='glory',flash=[[0,0],[.12,.7],[1.1,0]],beams=[beam(960,.1,w=640,a=.7)],props=[CEN(960,1.5,930,1),LB(c,0,'FIRE CAME OUT FROM THE LORD',1.1)],actors=[NAD(600,.5,emo(.2,'shock',1),gest(.3,'recoil',1.4)),ABI(1320,-.5,emo(.2,'shock',1),gest(.3,'recoil',1.4))])
-SS(c,1,bg='camp',opt=CS,props=[SLP(700),SLP(1150),LB(c,1,'THEY DIED BEFORE THE LORD',1.1)],actors=[AAr(1650,-.6,emo(.3,'shock',1),gest(.5,'facehands',2.0),s=1.0)])
+SS(c,1,bg='camp',opt=CS,props=[SLP(700,'reuben'),SLP(1150,'judah'),LB(c,1,'THEY DIED BEFORE THE LORD',1.1)],actors=[AAr(1650,-.6,emo(.3,'shock',1),gest(.5,'facehands',2.0),s=1.0)])
 SS(c,2,bg='camp',opt=CS,props=[TF(1700,.6,1),LB(c,2,'THE SAME FIRE THAT MADE THEM SING',0.9)],actors=cro(100,800,n=7,rows=2,y0=850,s0=.7,face=.6,seed=36,react=(.4,'shock'),focus=1200)+[AAr(1150,-.6,emo(.3,'grief',1),gaze(.3,'down'),s=1.05)])
 # ---- L11 Aaron was silent
 c=cu(11,'this',('silent',.9))
@@ -126,7 +131,7 @@ SS(c,1,bg='camp',opt=CS,props=[LB(c,1,'"I WILL BE SHOWN TO BE HOLY"',1.0)],actor
 SS(c,2,bg='camp',opt=CS,props=[LB(c,2,'AND AARON WAS SILENT',1.1,y=190)],actors=[AAr(960,.2,emo(.4,'grief',1),gaze(.3,'down'),s=1.12,bow=[[0,0],[1.5,.14]])])
 # ---- L12 carried out, stay, mourn
 c=cu(12,'told','rest')
-SS(c,0,bg='camp',opt=CS,props=[PR('sleeper',[[0,1700],[c[1]-c[0]-.1,350]],880,.9,1,col=dict({'skin':'#d9a070','hair':'#2a1c12','short':1,'beard':'short','beardC':'#2a1c12','brow':'#2a1c12'},**PC),noz=1),LB(c,0,'CARRIED OUT OF THE CAMP',1.1)],actors=[walkA('heavyMan',1500,150,.3,c[1]-c[0]-.4,s=1.0,y=915,face=-.9),walkA('thinMan',1880,530,.3,c[1]-c[0]-.4,s=.95,y=925,face=-.9),MOn(1250,-.5,emo(.3,'compassion',1),gest(.6,'point',1.6),y=915,s=1.0)])
+SS(c,0,bg='camp',opt=CS,props=[PR('sleeper',[[0,1700],[c[1]-c[0]-.1,350]],880,.9,1,col=dict(dict(CASTBASE['reuben']),**dict(PC,**LOOK['reuben'])),noz=1),LB(c,0,'CARRIED OUT OF THE CAMP',1.1)],actors=[walkA('heavyMan',1500,150,.3,c[1]-c[0]-.4,s=1.0,y=915,face=-.9),walkA('thinMan',1880,530,.3,c[1]-c[0]-.4,s=.95,y=925,face=-.9),MOn(1250,-.5,emo(.3,'compassion',1),gest(.6,'point',1.6),y=915,s=1.0)])
 SS(c,1,bg='camp',opt=CS,props=[TF(1650,.7,1),LB(c,1,'STAY AT THE TENT',1.15)],actors=[MOn(1100,-.5,emo(.3,'compassion',1),gaze(.3,'aaron'),y=915,s=1.1),AAr(680,.5,emo(.3,'grief',1),gaze(.3,'down'),s=1.0),ELE(450,.5,emo(.5,'grief',1),gaze(.3,'down')),ITH(250,.5,emo(.6,'grief',1),gaze(.3,'down'))])
 SS(c,2,bg='camp',opt=CN,props=[TF(1700,.6,1),FL(1100,1.0),LB(c,2,'ISRAEL WOULD MOURN',1.3)],actors=cro(100,900,n=9,rows=3,y0=830,s0=.66,face=.6,seed=37,react=(.4,'grief'),focus=1100))
 # ---- L13 no wine, teach
