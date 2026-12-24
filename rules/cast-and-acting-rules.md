@@ -36,3 +36,7 @@ When 2+ named people share a scene (sons, brothers, disciples, priests), each mu
 
 ## 7. Narrated physical actions (engine 19)
 Pour/anoint/wash/dress/dab/prostrate/censer are real actions (see docs/CHANGES-2026-12-23.md). Example: Moses anoints Aaron -> Moses `'do':[[0.4,'anoint',2.4,{'who':'aaron'}]]` plus `'hold':'jaroil'`. acttiming fails if the narration has the verb and the scene has no matching action.
+
+## 8. Two-person scenes and weight (engine 19/20)
+- Run `tools/actionframe.py dayNNg.json` after the director: it spaces and frames both people for every pour/anoint/dab/dress/bless/hug/give scene.
+- Anyone carrying something heavy: `load:'heavy'`; a child: `load:'child'`. Use `[t0,'step',dur,{dx}]` for a small step toward someone, `[t0,'strain',dur]` / `'heave'` for lifting.
