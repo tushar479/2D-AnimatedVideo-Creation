@@ -10,6 +10,17 @@ CUE={'threw':{'throw','chop','fistup'},'throw':{'throw'},'ground':{'grind','rub'
  'shouted':{'fistup','handsup','open2'},'beckon':{'beckon','welcome'},'waved':{'wave'},'wept':{'facehands','mourn','headhold'},'covered':{'covermouth','facehands'},'reached':{'reach','present','open2'},
  'poured':{'pour','anoint'},'pour':{'pour','anoint'},'pouring':{'pour','anoint'},'anointed':{'pour','anoint'},'anointing':{'pour','anoint'},'washed':{'wash','pour'},'washing':{'wash','pour'},'clothed':{'dress'},'dressed':{'dress'},'dabbed':{'dab'},'sprinkled':{'dab','pour'},'faces':{'prostrate'},'prostrate':{'prostrate'}}
 norm=lambda t:re.sub(r"[^a-z']","",str(t).lower())
+# --- engine 19: stem matching + more verbs (a narrated physical verb with no matching action FAILS) ---
+STEM={'pour':{'pour','anoint'},'anoint':{'pour','anoint'},'wash':{'wash','pour'},'cloth':{'dress'},'dress':{'dress'},'dab':{'dab'},'sprinkl':{'dab','pour','scatter'},'prostrat':{'prostrate'},
+ 'laid':{'touch','give','present','handoff','bless','carry','lift'},'lay':{'touch','give','present','bless','carry'},'place':{'touch','give','present','handoff','carry'},'plac':{'touch','give','present','handoff','carry'},
+ 'brought':{'carry','give','present','handoff','walk','reach'},'carri':{'carry','lift','handoff'},'carr':{'carry','lift','handoff'},'slaughter':{'touch','chop','throw','fistup'},'struck':{'chop','fistup','throw'},
+ 'stretch':{'reach','open2','present'},'knelt':{'kneel','bowlow','prostrate'},'kneel':{'kneel','bowlow','prostrate'},'embrac':{'embrace','holdhands'}}
+WARN={'touch','took','take','put','held','hold','gather','burn','offer','kill','enter','sat','stood','ran','fell','fall','tore','rend','kiss','shook'}
+def stem_cues(k):
+    if k in CUE:return CUE[k]
+    for st,v in STEM.items():
+        if k.startswith(st):return v
+    return None
 bad=0;n=0
 for si,sc in enumerate(day['scenes']):
     if sc.get('card'):continue
@@ -26,9 +37,12 @@ for si,sc in enumerate(day['scenes']):
     for w in W:
         if not(a0<=w[0]<a1):continue
         k=norm(w[3])
-        if k not in CUE:continue
-        n+=1;ok=[x for x in acts if x[1] in CUE[k]]
-        if not ok:print(f"MISS scene {si} '{w[3]}' @{w[0]:.1f}s: no {sorted(CUE[k])[:4]} action by any actor");bad+=1
+        cue=stem_cues(k)
+        if cue is None:
+            if any(k.startswith(x) for x in WARN):print(f"WARN scene {si} '{w[3]}' @{w[0]:.1f}s: physical verb has no action mapping - check by eye that it is acted")
+            continue
+        n+=1;ok=[x for x in acts if x[1] in cue]
+        if not ok:print(f"MISS scene {si} '{w[3]}' @{w[0]:.1f}s: no {sorted(cue)[:4]} action by any actor");bad+=1
         else:
             d=min(ok,key=lambda x:abs(x[0]-(w[0]-.3)))[0]-w[0]
             if not(-.9<=d<=.3):print(f"OFF scene {si} '{w[3]}' @{w[0]:.1f}s: action starts {d:+.2f}s from the word");bad+=1

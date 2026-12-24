@@ -33,9 +33,9 @@ function tgtGeom(q,t,sc,part,extraBow,kn){const qs=val(q.s,t,1),qx=val(q.x,t,0),
 /* ----- act wrapper ----- */
 const _a=act;
 act=function(R,a,t,sc){if(sc.noact)return _a(R,a,t,sc);
- const mine=(a.do||[]).filter(isK),done=[];let a2=a;const Dl=(a.do||[]).slice();let ptGrip=null,pr=null,appr=0;
+ const mine=(a.do||[]).filter(isK),done=[];let a2=a;const Dl=(a.do||[]).slice();let ptGrip=null,pr=null,appr=0,prD=1;
  for(const D of mine){const K=kindOf(D),[t0,,d]=D,o=opts(D),tt=t-t0;
-  if(K==='prostrate'){const dd=d||99;if(tt>-.3&&tt<dd+.6)pr=Math.max(pr||0,tt<0?0:Math.min(sm(tt/.9),dd<90?sm((dd+.6-tt)/.6):1));continue}
+  if(K==='prostrate'){prD=o.depth===undefined?1:o.depth;const dd=d||99;if(tt>-.3&&tt<dd+.6)pr=Math.max(pr||0,tt<0?0:Math.min(sm(tt/.9),dd<90?sm((dd+.6-tt)/.6):1));continue}
   if(tt<-.8||tt>d+.7)continue;const q=findA(sc,o.who);if(!q)continue;
   const tk=(K==='pour'&&o.part!=='hands')||(K==='dab'&&o.part!=='thumb')||K==='dress'?1:0,lowToe=K==='dab'&&o.part==='toe';
   const tb=(tk?.26:0)+(K==='pour'&&o.part!=='hands'?.14:(lowToe?.3:.05));
@@ -55,7 +55,7 @@ act=function(R,a,t,sc){if(sc.noact)return _a(R,a,t,sc);
  if(appr)R.x+=appr;
  R=_a(R,a2,t,sc);
  if(ptGrip){R.hold=ptGrip.hold;R.jt=ptGrip.jt;R.plen=ptGrip.plen;R.gripN=.85;R.hpN=undefined;R.hpW=0}
- if(pr!==null&&pr>0){R.kn=Math.max(R.kn||0,pr);R.bow=(R.bow||0)+.5*pr;R.armN=[110*pr+(1-pr)*(R.armN?R.armN[0]:60),-10*pr+(1-pr)*(R.armN?R.armN[1]:-40)];R.armF=[96,-6];R.aw=Math.max(R.aw||0,pr);R.noRelax=true;R.tilt=(R.tilt||0)+.12*pr;R.rot=(R.rot||0)+.3*pr}
+ if(pr!==null&&pr>0){R.kn=Math.max(R.kn||0,pr);R.bow=(R.bow||0)+.5*pr;R.armN=[110*pr+(1-pr)*(R.armN?R.armN[0]:60),-10*pr+(1-pr)*(R.armN?R.armN[1]:-40)];R.armF=[96,-6];R.aw=Math.max(R.aw||0,pr);R.noRelax=true;R.tilt=(R.tilt||0)+.12*pr;R.rot=(R.rot||0)+(.2+.65*prD)*pr;R.kn=Math.max(R.kn||0,pr*(1-.5*prD))}
  /* target side + overlays */
  const ov={sheen:a.oiled?1:0,wet:a.wet?1:0,marks:(a.marks||[]).slice(),worn:(a.worn||[]).slice(),mk:{}};let any=!!(a.oiled||a.wet||ov.marks.length||ov.worn.length);
  for(const q of sc.actors||[]){if(q===a)continue;for(const D of q.do||[]){if(!isK(D)||D[1]==='prostrate')continue;const o=opts(D);if(o.who!==a.id&&o.who!==a.char)continue;
