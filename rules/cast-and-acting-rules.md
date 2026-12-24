@@ -32,3 +32,7 @@ On Day 16: 26 acting words found, 34 beats added, qa13 0 of 62 fail.
 
 ## 6. Named people must look different (Day 27 lesson)
 When 2+ named people share a scene (sons, brothers, disciples, priests), each must differ from every other in at least 3 of: height/build (`h`,`w`), skin tone, hair colour, beard (none / short / long, colour), robe or sash colour. Never give one shared costume to several named people: define a per-person LOOK table (see `LOOK` in `days/day27/body27.py`) and merge it into `costume`. After building, look at the scenesheet of every scene with 2+ named people and ask "could I tell them apart in a thumbnail-sized frame?". Day 27's first render dressed Nadab, Abihu, Eleazar and Ithamar identically; the user caught it.
+
+
+## 7. Narrated physical actions (engine 19)
+Pour/anoint/wash/dress/dab/prostrate/censer are real actions (see docs/CHANGES-2026-12-23.md). Example: Moses anoints Aaron -> Moses `'do':[[0.4,'anoint',2.4,{'who':'aaron'}]]` plus `'hold':'jaroil'`. acttiming fails if the narration has the verb and the scene has no matching action.

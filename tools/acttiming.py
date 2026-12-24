@@ -7,7 +7,8 @@ import json,sys,re
 day=json.load(open(sys.argv[1]));W=json.load(open(sys.argv[2]))
 CUE={'threw':{'throw','chop','fistup'},'throw':{'throw'},'ground':{'grind','rub'},'scattered':{'scatter','sweep'},'gave':{'give','cupgive','reach','present','handshake'},'give':{'give','cupgive','reach','present'},
  'bowed':{'bowlow','bowto','bow'},'pointed':{'point','pointup','pointdown','pointat'},'embraced':{'embrace','holdhands'},'prayed':{'pray','plead','handsup'},'blessed':{'bless'},'lifted':{'lift','handsup','fistup','pointup'},
- 'shouted':{'fistup','handsup','open2'},'beckon':{'beckon','welcome'},'waved':{'wave'},'wept':{'facehands','mourn','headhold'},'covered':{'covermouth','facehands'},'reached':{'reach','present','open2'}}
+ 'shouted':{'fistup','handsup','open2'},'beckon':{'beckon','welcome'},'waved':{'wave'},'wept':{'facehands','mourn','headhold'},'covered':{'covermouth','facehands'},'reached':{'reach','present','open2'},
+ 'poured':{'pour','anoint'},'pour':{'pour','anoint'},'pouring':{'pour','anoint'},'anointed':{'pour','anoint'},'anointing':{'pour','anoint'},'washed':{'wash','pour'},'washing':{'wash','pour'},'clothed':{'dress'},'dressed':{'dress'},'dabbed':{'dab'},'sprinkled':{'dab','pour'},'faces':{'prostrate'},'prostrate':{'prostrate'}}
 norm=lambda t:re.sub(r"[^a-z']","",str(t).lower())
 bad=0;n=0
 for si,sc in enumerate(day['scenes']):
