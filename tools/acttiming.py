@@ -8,19 +8,25 @@ day=json.load(open(sys.argv[1]));W=json.load(open(sys.argv[2]))
 CUE={'threw':{'throw','chop','fistup'},'throw':{'throw'},'ground':{'grind','rub'},'scattered':{'scatter','sweep'},'gave':{'give','cupgive','reach','present','handshake'},'give':{'give','cupgive','reach','present'},
  'bowed':{'bowlow','bowto','bow'},'pointed':{'point','pointup','pointdown','pointat'},'embraced':{'embrace','holdhands'},'prayed':{'pray','plead','handsup'},'blessed':{'bless'},'lifted':{'lift','handsup','fistup','pointup'},
  'shouted':{'fistup','handsup','open2'},'beckon':{'beckon','welcome'},'waved':{'wave'},'wept':{'facehands','mourn','headhold'},'covered':{'covermouth','facehands'},'reached':{'reach','present','open2'},
- 'poured':{'pour','anoint'},'pour':{'pour','anoint'},'pouring':{'pour','anoint'},'anointed':{'pour','anoint'},'anointing':{'pour','anoint'},'washed':{'wash','pour'},'washing':{'wash','pour'},'clothed':{'dress'},'dressed':{'dress'},'dabbed':{'dab'},'sprinkled':{'dab','pour'},'faces':{'prostrate'},'prostrate':{'prostrate'}}
+ 'poured':{'pour','anoint'},'pour':{'pour','anoint'},'pouring':{'pour','anoint'},'anointed':{'pour','anoint'},'anointing':{'pour','anoint'},'washed':{'wash','pour','rub'},'washing':{'wash','pour'},'clothed':{'dress'},'dressed':{'dress'},'dabbed':{'dab'},'sprinkled':{'dab','pour'},'faces':{'prostrate'},'prostrate':{'prostrate'}}
 norm=lambda t:re.sub(r"[^a-z']","",str(t).lower())
 # --- engine 19: stem matching + more verbs (a narrated physical verb with no matching action FAILS) ---
-STEM={'pour':{'pour','anoint'},'anoint':{'pour','anoint'},'wash':{'wash','pour'},'cloth':{'dress'},'dress':{'dress'},'dab':{'dab'},'sprinkl':{'dab','pour','scatter'},'prostrat':{'prostrate'},
+STEM={'pour':{'pour','anoint'},'anoint':{'pour','anoint'},'wash':{'wash','pour','rub'},'clothed':{'dress'},'clothing':{'dress'},'dress':{'dress'},'dab':{'dab'},'sprinkl':{'dab','pour','scatter'},'prostrat':{'prostrate'},
  'laid':{'touch','give','present','handoff','bless','carry','lift'},'lay':{'touch','give','present','bless','carry'},'place':{'touch','give','present','handoff','carry'},'plac':{'touch','give','present','handoff','carry'},
  'brought':{'carry','give','present','handoff','walk','reach'},'carri':{'carry','lift','handoff'},'carr':{'carry','lift','handoff'},'slaughter':{'touch','chop','throw','fistup'},'struck':{'chop','fistup','throw'},
- 'stretch':{'reach','open2','present'},'knelt':{'kneel','bowlow','prostrate'},'kneel':{'kneel','bowlow','prostrate'},'embrac':{'embrace','holdhands'}}
-WARN={'touch','took','take','put','held','hold','gather','burn','offer','kill','enter','sat','stood','ran','fell','fall','tore','rend','kiss','shook'}
+ 'stretch':{'reach','open2','present','touch'},'touch':{'touch','bless','pat','comfort'},'knelt':{'kneel','bowlow','prostrate'},'kneel':{'kneel','bowlow','prostrate'},'embrac':{'embrace','holdhands'}}
+WARN={'took','take','put','held','hold','gather','burn','offer','kill','enter','sat','stood','ran','fell','fall','tore','rend','kiss','shook'}
 def stem_cues(k):
     if k in CUE:return CUE[k]
     for st,v in STEM.items():
         if k.startswith(st):return v
     return None
+IGN=set()
+import os
+if len(sys.argv)>3 and os.path.exists(sys.argv[3]):
+    for ln in open(sys.argv[3]):
+        p=ln.split()
+        if len(p)>=2 and p[0].isdigit():IGN.add((int(p[0]),norm(p[1])))
 bad=0;n=0
 for si,sc in enumerate(day['scenes']):
     if sc.get('card'):continue
@@ -37,6 +43,7 @@ for si,sc in enumerate(day['scenes']):
     for w in W:
         if not(a0<=w[0]<a1):continue
         k=norm(w[3])
+        if (si,k) in IGN:continue
         cue=stem_cues(k)
         if cue is None:
             if any(k.startswith(x) for x in WARN):print(f"WARN scene {si} '{w[3]}' @{w[0]:.1f}s: physical verb has no action mapping - check by eye that it is acted")

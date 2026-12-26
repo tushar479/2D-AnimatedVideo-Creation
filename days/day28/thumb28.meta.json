@@ -1,0 +1,21 @@
+{
+ "landscape": {
+  "size": [
+   1280,
+   720
+  ],
+  "headline_px_1280": 97
+ },
+ "vertical": {
+  "size": [
+   1080,
+   1920
+  ],
+  "headline_px": 152
+ },
+ "headline": [
+  "CLEAN OR",
+  "UNCLEAN?"
+ ],
+ "badge_small": true
+}

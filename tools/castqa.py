@@ -8,6 +8,8 @@ CULT={'egSoldier':'egyptian','egSoldier2':'egyptian','egGuard':'egyptian','egTas
  'childA':'any','childB':'any','girlA':'any','toddler':'any','elderBent':'any','heavyMan':'any','thinMan':'any'}
 for k in 'b1 b2 b3 b4 b5 benjamin laban elder elder2 servant servant2 jacob josephK joseph pharaoh isaac rebekah rachel leah esau'.split():CULT.setdefault(k,'any')
 for k in 'kidA kidB kidC kidD kidE kidF judah reuben maid'.split():CULT.setdefault(k,'any')
+for i in range(120):CULT.setdefault('xa%d'%i,'any')
+CULT.setdefault('man','hebrew')
 CHILD={'childA','childB','girlA','toddler'}
 # which scene bg expects which culture-of-crowd: Egyptian court places must not be filled only by plain hebrew costumes
 EGBG={'throne':'egyptian'}
