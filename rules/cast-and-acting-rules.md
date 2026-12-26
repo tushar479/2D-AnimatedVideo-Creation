@@ -40,3 +40,15 @@ Pour/anoint/wash/dress/dab/prostrate/censer are real actions (see docs/CHANGES-2
 ## 8. Two-person scenes and weight (engine 19/20)
 - Run `tools/actionframe.py dayNNg.json` after the director: it spaces and frames both people for every pour/anoint/dab/dress/bless/hug/give scene.
 - Anyone carrying something heavy: `load:'heavy'`; a child: `load:'child'`. Use `[t0,'step',dur,{dx}]` for a small step toward someone, `[t0,'strain',dur]` / `'heave'` for lifting.
+
+## 9. Variety: the same stage and pose at most twice per video (2026-12-26)
+Day 28 reused one scene (Moses and the priest standing at a scroll, same spots, same gestures) 7 times, and one leper-and-priest two-shot 4 times.
+- STAGE = background + which characters + where they stand (200 px buckets) + which way they face + prop types + camera zoom bucket. POSE = STAGE + the gestures/actions used.
+- `tools/stagevar.py dayNNf.json` FAILS when any STAGE or POSE is used in more than 2 scenes. `tools/actqa.sh dayNNf.json words_dayNN.json` runs it together with acttiming. Run before rendering.
+- Fix by: a different camera (zoom/side/focus), swapping who stands where, a new place, moving/adding props, different actions, or merging/cutting scenes. Do not fix by nudging x by a few pixels.
+
+## 10. Narrated tearing: use `do [t0,'tear',dur]` (engine 21)
+"Tore/tear his clothes" must be SEEN: both fists grab the collar, jerk apart, cloth scraps fly, and a jagged rip stays on the robe (`a.torn:1` in later scenes). A sad gesture ('mourn', 'facehands') is not a tear. `acttiming.py` fails 'tear/tore/torn' with no `tear` action.
+
+## 11. Checker rules for narration (acttiming.py)
+A narrated action word is NOT required to be acted when it is negated ("do not touch", "no one could touch"), hypothetical ("what would you do"), inside a question, or a general statement ("the word covered many kinds"). These print `skip ...` lines so they can be checked by eye.
