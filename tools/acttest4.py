@@ -53,11 +53,23 @@ T('laugh',[A('hebWorker',900,.5,do=[D(.2,'laugh',2.6)])])
 T('nod_shake',[A('hebWorker',800,.5,do=[D(.2,'nod',1.2,n=2),D(1.6,'headshake',1.2,n=2)])])
 T('flybird',[A('thinMan',700,.5)],props=[{"t":"flybird","x":0,"y":0,"s":1.0,"white":1,"arc":60,"path":[[0,900,500],[3,1700,260]]}])
 T('sparks_smoke',[A('hebWorker',700,.5)],props=[{"t":"sparks","x":1200,"y":900,"s":1.0},{"t":"smoke","x":1500,"y":900,"s":1.0}])
+
+G=lambda n,**k:T('g_'+n,[A('hebWorker',900,.5,gest=[[.2,n,2.4]],**k)])
+for _g in 'clap wipetears scratchhead handtoear shadeeyes armsfolded facepalm dismiss beatbreast handforehead wipebrow stretch holdbelly salute pointself shush smackfist'.split():G(_g)
+for _e in 'guilt jealousy embarrassed bored confused longing contempt despair numb amused anxious excited disbelief defiant joy+grief fear+resolve anger+shame'.split():
+    T('e_'+_e,[A('thinMan',900,.5,emo=[[.1,_e,1]],zoom=1)],dur=1.6)
+P=lambda n,pp,**k:T('p_'+n,[A('thinMan',620,.5)],props=pp,**k)
+P('animals',[{"t":"goat","x":1000,"y":925,"s":1},{"t":"horse","x":1300,"y":925,"s":1},{"t":"lion","x":1600,"y":925,"s":1}])
+P('objects',[{"t":"millstone","x":1000,"y":925,"s":1},{"t":"plow","x":1250,"y":925,"s":1},{"t":"loom","x":1500,"y":925,"s":1},{"t":"table","x":1750,"y":925,"s":1}])
+P('objects2',[{"t":"net","x":1000,"y":925,"s":1},{"t":"stool","x":1200,"y":925,"s":1},{"t":"lamp","x":1350,"y":925,"s":1},{"t":"winepress","x":1550,"y":925,"s":1},{"t":"palm","x":1800,"y":925,"s":1}])
+P('built',[{"t":"city","x":1100,"y":700,"s":.8,"w":1400},{"t":"wall","x":1100,"y":925,"s":.8,"w":600},{"t":"gate","x":1650,"y":925,"s":.8}])
+P('land',[{"t":"mountain","x":1100,"y":720,"s":1,"snow":1},{"t":"fish","x":1500,"y":820,"s":1},{"t":"water","x":960,"y":880,"s":1}])
+P('weather',[{"t":"storm","k":1},{"t":"rain","k":1},{"t":"lightning","at":[0.3,1.2],"bx":[800,1300]},{"t":"windlines","k":1}])
 async def main(names,pref):
     from playwright.async_api import async_playwright
     sc=[];t=0.0
     for n in names:
-        ac,dur,props,bg=TESTS[n];sc.append({"t0":t,"dur":dur,"n0":t,"nocut":1,"bg":bg,"opt":{},"props":props,"actors":json.loads(json.dumps(ac))});t+=dur+.2
+        ac,dur,props,bg=TESTS[n];sc.append({"t0":t,"dur":dur,"n0":t,"nocut":1,"bg":bg,"opt":{},"props":props,"cam":({"z":3.0,"x":-60,"y":-130} if n.startswith("e_") else {}),"actors":json.loads(json.dumps(ac))});t+=dur+.2
     json.dump({"scenes":sc},open('/home/claude/proto/t22.json','w'))
     os.makedirs('/tmp/t22',exist_ok=True)
     async with async_playwright() as p:

@@ -62,3 +62,11 @@ Narrated verb → matching `do` (acttiming now requires it):
 - Props: flybird{path,white,arc,flap}, sparks, smoke. Holds: knife, sickle, spade, torch, shofar, harp, timbrel, pen, sack, wheat, bread2
 - Crowd (beats2.crowdx): sitall=t, standall=t, scatter=(t,fromx), ripple=(t,mood)
 Status: solid = sit/stand/lie/fall/pickup/handover/carry/drag/dig/plant/reap/knock/hug/kiss/liftup/whisper/eat/drink/shofar/harp. Rough = flee (needs fast x move), climb, layhands (target barely kneels), turnaway (head turn subtle), slaughter (tiny prop sheep), write (small stylus). Not tested on a real day yet; crowd extras untested.
+
+## 13. Engine 24/25 additions (2026-12-27)
+- Gestures (`gest:[[t,'name',dur]]`): clap wipetears scratchhead handtoear shadeeyes armsfolded facepalm dismiss beatbreast handforehead wipebrow stretch holdbelly salute pointself shush smackfist. Hand-at-head ones look alike at wide shots: use them in close-ups and vary head tilt.
+- Emotions (`emo:[[t,'name',k]]`): guilt jealousy embarrassed bored confused longing contempt despair numb amused anxious excited disbelief defiant.
+- Blends: join with '+', e.g. `'joy+grief'`, `'fear+resolve'`, `'anger+shame'` (smile wins when any part smiles).
+- Props (x,y = ground point): goat horse lion fish millstone plow loom net table stool lamp winepress palm wall gate city mountain{snow} water{w,h}. Weather overlays (position ignored): rain{k} storm{k} lightning{at:[t..],bx:[x..]} windlines{k}.
+- Already existed before: boat, chariot, well, donkey, camel, cow, sheep, ram, snake, frog, ladder, ark, river, stream, hail, swarm, oath/stop/count/think/hips gestures, gratitude/reverence/serenity/compassion/hesitation emotions.
+- Known weak: clap reads like one raised hand; mountain is a plain pyramid; guilt/longing/numb faces are subtle; no phoneme lip-sync; no ox/ass pulling a plow.

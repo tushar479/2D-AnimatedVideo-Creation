@@ -23,6 +23,8 @@ STEM.update({'sat':{'sitdown'},'sit':{'sitdown'},'lay':{'lie','touch','give','pr
  'refus':{'refuse','turnaway'},'slaughter':{'slaughter','touch','chop','throw','fistup'},'lit':{'lightfire'},'kindl':{'lightfire'},'blew':{'shofar'},'trumpet':{'shofar'},'played':{'play'},'wrote':{'write'},'write':{'write'},
  'ate':{'eat'},'eat':{'eat'},'drank':{'drink'},'drink':{'drink'},'broke':{'breakbread'},'heal':{'heal','touch'},'bled':{'bleed'},'bleed':{'bleed'},'sweat':{'sweat'},'shiver':{'shiver'},'trembl':{'shiver'},
  'laugh':{'laugh'},'nodded':{'nod'},'shook':{'headshake','shake'}})
+STEM.update({'clap':{'clap'},'applaud':{'clap'},'scratch':{'scratchhead'},'wiped':{'wipetears','wipebrow'},'salut':{'salute'},'hush':{'shush'},'folded':{'armsfolded'},'stretch':{'stretch','reach','open2','present','touch'},
+ 'beat':{'beatbreast','fist','fistup'},'shaded':{'shadeeyes'},'sighed':{'handforehead','facepalm'}})
 WARN={'took','take','put','held','hold','gather','burn','offer','kill','enter','sat','stood','ran','fell','fall','tore','rend','kiss','shook'}
 def stem_cues(k):
     if k=='tear':return {'tear'}      # the verb; 'tears' (weeping) is not matched
