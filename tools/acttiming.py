@@ -15,6 +15,14 @@ STEM={'pour':{'pour','anoint'},'anoint':{'pour','anoint'},'wash':{'wash','pour',
  'laid':{'touch','give','present','handoff','bless','carry','lift'},'lay':{'touch','give','present','bless','carry'},'place':{'touch','give','present','handoff','carry'},'plac':{'touch','give','present','handoff','carry'},
  'brought':{'carry','give','present','handoff','walk','reach'},'carri':{'carry','lift','handoff'},'carr':{'carry','lift','handoff'},'slaughter':{'touch','chop','throw','fistup'},'struck':{'chop','fistup','throw'},
  'stretch':{'reach','open2','present','touch'},'touch':{'touch','bless','pat','comfort'},'knelt':{'kneel','bowlow','prostrate'},'kneel':{'kneel','bowlow','prostrate'},'embrac':{'embrace','holdhands'},'tore':{'tear'},'torn':{'tear'},'tearing':{'tear'},'rend':{'tear'},'rent':{'tear'}}
+
+# --- engine 22/23 verbs ---
+STEM.update({'sat':{'sitdown'},'sit':{'sitdown'},'lay':{'lie','touch','give','present','bless','carry','layhands'},'lie':{'lie'},'slept':{'lie'},'fell':{'fall','stumble'},'fall':{'fall','stumble'},'collaps':{'fall'},
+ 'ran':{'flee','run','walk'},'fled':{'flee'},'crawl':{'crawl'},'jump':{'jump'},'climb':{'climb'},'pick':{'pickup'},'handed':{'handover','give'},'drag':{'drag'},'push':{'push','shove'},'pull':{'pull'},
+ 'dug':{'dig'},'dig':{'dig'},'plant':{'plant'},'sow':{'plant','scatter'},'reap':{'reap'},'harvest':{'reap'},'knock':{'knock'},'hug':{'hug','embrace','armaround'},'kiss':{'kiss'},'whisper':{'whisper'},
+ 'refus':{'refuse','turnaway'},'slaughter':{'slaughter','touch','chop','throw','fistup'},'lit':{'lightfire'},'kindl':{'lightfire'},'blew':{'shofar'},'trumpet':{'shofar'},'played':{'play'},'wrote':{'write'},'write':{'write'},
+ 'ate':{'eat'},'eat':{'eat'},'drank':{'drink'},'drink':{'drink'},'broke':{'breakbread'},'heal':{'heal','touch'},'bled':{'bleed'},'bleed':{'bleed'},'sweat':{'sweat'},'shiver':{'shiver'},'trembl':{'shiver'},
+ 'laugh':{'laugh'},'nodded':{'nod'},'shook':{'headshake','shake'}})
 WARN={'took','take','put','held','hold','gather','burn','offer','kill','enter','sat','stood','ran','fell','fall','tore','rend','kiss','shook'}
 def stem_cues(k):
     if k=='tear':return {'tear'}      # the verb; 'tears' (weeping) is not matched

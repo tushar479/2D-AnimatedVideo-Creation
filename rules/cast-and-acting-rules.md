@@ -52,3 +52,13 @@ Day 28 reused one scene (Moses and the priest standing at a scroll, same spots, 
 
 ## 11. Checker rules for narration (acttiming.py)
 A narrated action word is NOT required to be acted when it is negated ("do not touch", "no one could touch"), hypothetical ("what would you do"), inside a question, or a general statement ("the word covered many kinds"). These print `skip ...` lines so they can be checked by eye.
+
+## 12. Action library (engine 22/23) — use these instead of generic gestures
+Narrated verb → matching `do` (acttiming now requires it):
+- Body: sitdown, standup, lie{dir,sleep}, fall, getup, stumble, flee, crawl, jump{h}, climb
+- Objects: pickup{item}, putdown, handover{who,item}, shouldercarry, drag, push, pull, dig, plant, reap, knock{n}, opencurtain
+- Contact: armaround, hug, kiss{part}, layhands, whisper, liftup, turnaway, refuse
+- Bible: slaughter, lightfire, shofar, play{item:harp|timbrel}, write, eat, drink, washfeet{who}, breakbread, heal, bleed{part}, sweat, shiver, breath, laugh, nod, headshake
+- Props: flybird{path,white,arc,flap}, sparks, smoke. Holds: knife, sickle, spade, torch, shofar, harp, timbrel, pen, sack, wheat, bread2
+- Crowd (beats2.crowdx): sitall=t, standall=t, scatter=(t,fromx), ripple=(t,mood)
+Status: solid = sit/stand/lie/fall/pickup/handover/carry/drag/dig/plant/reap/knock/hug/kiss/liftup/whisper/eat/drink/shofar/harp. Rough = flee (needs fast x move), climb, layhands (target barely kneels), turnaway (head turn subtle), slaughter (tiny prop sheep), write (small stylus). Not tested on a real day yet; crowd extras untested.
