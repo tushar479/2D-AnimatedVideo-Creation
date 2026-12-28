@@ -79,3 +79,11 @@ New cast: goliath dwarfman miriamOld maryYoung pregWoman angelWing kingWise king
 Diagram props: `ftree{nodes:[[name,x,y,parentIdx]]}` `timeline{marks:[[0-1,label]],t0,dur}` `counter{from,to,t0,dur,label}` `routemap{pts:[[x,y,label]],t0,dur}` `fitcard{text,w,h}` (auto-fits text, use instead of clipped headlines) `lightfig{}` (presence of God as light only).
 Riders: `beats2.ride(A,'horse'|'camel'|'donkey',x,y,char)` returns (prop, actor).
 Known weak: eyes/nose variants are subtle at wide shots; camel rider floats a little; sidelocks look like rings; mountain still a plain pyramid; no phoneme lip-sync; idles change every future video slightly (use noidle:1 to switch off); nothing here has been used in a real episode yet.
+
+## 15. Lip-sync (engine28 + tools/lipsync.py, 2026-12-28)
+Every day, after the voice and words file exist and BEFORE rendering:
+  `python3 tools/lipsync.py words_dayNN.json voice.wav words_dayNN.json --mode acoustic`   (adds viseme data to each word; run in the folder with kokoro-v1.0.onnx + voices-v1.0.bin)
+  `python3 tools/lipcheck.py words_dayNN.json voice.wav`   (must show "loudness inside words" clearly above "outside" and a correlation above the old-cycle number)
+The engine then draws the speaking mouth from real phonemes (lips close for m/b/p, round for oo/w, teeth on lip for f/v), 0.055 s ahead of the audio. Words without data fall back to the old syllable cycle.
+Day 28 test: mouth-openness vs voice loudness correlation: old cycle 0.128, phoneme spread 0.201, phoneme + audio alignment 0.404. Not heard/seen in a real render yet. `tools/liptest.py` renders a face-crop sheet.
+Limits: ~8 mouth shapes; beards hide the mouth on some characters; pocketsphinx was not used (it has no pronunciation for names like Abihu); the audio alignment uses loudness and zero-crossing rate, so noisy or music-heavy audio would hurt it — always feed the dry voice file.
