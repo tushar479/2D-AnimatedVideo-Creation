@@ -107,3 +107,14 @@ def companion(main,char,dx=-230,delay=.4,k=.7,face=None,**kw):
     d=A(char,s=round(main.get('s',1)*.95,3),y=main.get('y',925)+6,x=x,face=face if face is not None else main.get('face',.7),seed=round(r.uniform(0,9),2),**kw)
     if xl:d['amp']=.8;d['lin']=['x']
     d['emo']=_mir(main.get('emo') if isinstance(main.get('emo'),list) else None,delay,k,r);d['gaze']=[[0,main['char']]];return d
+
+
+# ---- engine 27: rider on an animal (2026-12-28) ----
+RIDE_Y={'horse':205,'camel':215,'donkey':125};RIDE_S={'horse':1.0,'camel':1.7,'donkey':1.5}
+def ride(A,kind,x,y,char,face=1,s=1.0,**kw):
+    """returns (prop, actor): `char` sits on an animal prop (horse | camel | donkey). Add the prop to scene props and the actor to actors.
+    x may be a keyframe list [[t,x],..] -> animal and rider move together.  face 1 = facing right, -1 = left."""
+    prop={"t":kind,"x":x,"y":y,"s":s*RIDE_S.get(kind,1.0),"face":face}
+    ay=y-RIDE_Y.get(kind,120)*s
+    act=A(char,x,face*.5,y=ay,s=s,**kw)
+    return prop,act

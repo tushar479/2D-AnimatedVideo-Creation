@@ -5,7 +5,7 @@ from PIL import Image,ImageDraw
 def A(ch,x,face,**k):
     d={"char":ch,"seed":3.1,"s":1.0,"y":925,"x":x,"face":face,"aw":[[0,0]]};d.update(k);return d
 TESTS={}
-def T(name,actors,dur=3.0,props=None,bg='desert'):TESTS[name]=(actors,dur,props or [],bg)
+def T(name,actors,dur=3.0,props=None,bg='desert',**ex):TESTS[name]=(actors,dur,props or [],bg,ex)
 D=lambda t0,k,d,**o:[t0,k,d,o]
 T('sitdown',[A('thinMan',960,.5,do=[D(.3,'sitdown',1.0),D(2.0,'standup',.9)])])
 T('lie_sleep',[A('hebWorker',960,.5,do=[D(.3,'lie',1.0,sleep=1)])])
@@ -65,11 +65,28 @@ P('objects2',[{"t":"net","x":1000,"y":925,"s":1},{"t":"stool","x":1200,"y":925,"
 P('built',[{"t":"city","x":1100,"y":700,"s":.8,"w":1400},{"t":"wall","x":1100,"y":925,"s":.8,"w":600},{"t":"gate","x":1650,"y":925,"s":.8}])
 P('land',[{"t":"mountain","x":1100,"y":720,"s":1,"snow":1},{"t":"fish","x":1500,"y":820,"s":1},{"t":"water","x":960,"y":880,"s":1}])
 P('weather',[{"t":"storm","k":1},{"t":"rain","k":1},{"t":"lightning","at":[0.3,1.2],"bx":[800,1300]},{"t":"windlines","k":1}])
+
+FC='goliath dwarfman miriamOld maryYoung kingWise kingShep pharaohDbl highPriest shepBoy beggarBlind mournerSack widow bride fisherman romanSoldier philistine nazirite hasidElder tradeWomanTat angelWing'.split()
+for _c in FC:T('f_'+_c,[A(_c,900,.5)],dur=1.6)
+def LU(name,chars):T('l_'+name,[A(c,260+i*200,.5,s=.9) for i,c in enumerate(chars)],dur=1.6)
+LU('a',['goliath','dwarfman','pregWoman','angelWing','kingWise','kingShep','pharaohDbl','highPriest','widow'])
+LU('b',['shepBoy','beggarBlind','mournerSack','bride','fisherman','romanSoldier','philistine','nazirite','hasidElder'])
+T('s_sil',[A('moses',700,.5),A('aaron',1000,-.5)],dur=2.0,sil={"sun":[1300,560]})
+T('s_dusk_fire',[A('hebWorker',800,.5),A('thinMan',1000,-.5)],dur=2.0,grade='dusk',fire={"x":900,"y":900,"k":1})
+T('s_night',[A('hebWorker',900,.5)],dur=2.0,grade='night',fire={"x":1100,"y":900,"k":1},props=[{"t":"sparks","x":1100,"y":900,"s":1}])
+T('s_rack',[A('hebWorker',900,.5)],dur=2.0,rack=[[0,0],[2,12]],drift={"z":.15,"x":40})
+T('s_diag1',[],dur=2.0,props=[{"t":"ftree","x":0,"y":0,"s":1,"nodes":[["Abraham",960,200,-1],["Isaac",640,420,0],["Ishmael",1280,420,0],["Jacob",480,640,1],["Esau",800,640,1]]}])
+T('s_diag2',[],dur=2.4,props=[{"t":"timeline","x":0,"y":0,"s":1,"x0":200,"x1":1720,"y":540,"marks":[[0,"Creation"],[.3,"Flood"],[.6,"Abraham"],[1,"Exodus"]],"t0":.2,"dur":1.8},{"t":"counter","x":960,"y":200,"s":1,"from":0,"to":603550,"t0":.2,"dur":1.8,"label":"men of war"}])
+T('s_diag3',[],dur=2.4,props=[{"t":"routemap","x":0,"y":0,"s":1,"pts":[[300,700,"Ur"],[700,520,"Haran"],[1100,640,"Canaan"],[1500,820,"Egypt"]],"t0":.2,"dur":2},{"t":"fitcard","x":960,"y":160,"s":1,"text":"The Longest Journey of Abraham's Life","w":1500,"h":190}])
+T('s_light',[A('moses',700,.5)],dur=2.0,props=[{"t":"lightfig","x":1200,"y":920,"s":1}])
+T('s_ride_horse',[A('philistine',1000,.5,y=925-205,s=1.0)],dur=1.6,props=[{"t":"horse","x":1000,"y":925,"s":1.0}])
+T('s_ride_camel',[A('maryYoung',1000,.5,y=925-215,s=1.0)],dur=1.6,props=[{"t":"camel","x":1000,"y":925,"s":1.7}])
+T('s_ride_donkey',[A('maryYoung',1000,.5,y=925-125,s=1.0)],dur=1.6,props=[{"t":"donkey","x":1000,"y":925,"s":1.5}])
 async def main(names,pref):
     from playwright.async_api import async_playwright
     sc=[];t=0.0
     for n in names:
-        ac,dur,props,bg=TESTS[n];sc.append({"t0":t,"dur":dur,"n0":t,"nocut":1,"bg":bg,"opt":{},"props":props,"cam":({"z":3.0,"x":-60,"y":-130} if n.startswith("e_") else {}),"actors":json.loads(json.dumps(ac))});t+=dur+.2
+        ac,dur,props,bg,ex=TESTS[n];sc.append({**ex,"t0":t,"dur":dur,"n0":t,"nocut":1,"bg":bg,"opt":{},"props":props,"cam":({"z":3.0,"x":-60,"y":-130} if n.startswith(("e_","f_")) else {}),"actors":json.loads(json.dumps(ac))});t+=dur+.2
     json.dump({"scenes":sc},open('/home/claude/proto/t22.json','w'))
     os.makedirs('/tmp/t22',exist_ok=True)
     async with async_playwright() as p:
