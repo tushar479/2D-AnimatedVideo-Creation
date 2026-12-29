@@ -59,5 +59,5 @@ def main():
             if sub:ss=fit(d,sub,1000,90);txt(d,(540,y+20),sub,ss,W,'ma')
             d.rounded_rectangle((40,40,360,140),14,fill=(20,20,40));txt(d,(200,90),f'DAY {n}',60,Y,'mm')
             c.save(os.path.join(out,f'thumb{n}_vertical.png'));res['vertical']={'size':c.size,'headline_px':min(s1,s2 or s1)}
-    res['headline']=h;res['badge_small']=True;json.dump(res,open(os.path.join(out,f'thumb{n}.meta.json'),'w'),indent=1);print('thumbnails ok',res)
+    res['headline']=h;res['layout']=t.get('layout');res['badge_small']=True;json.dump(res,open(os.path.join(out,f'thumb{n}.meta.json'),'w'),indent=1);print('thumbnails ok',res)
 main()

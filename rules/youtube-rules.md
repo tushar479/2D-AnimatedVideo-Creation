@@ -7,6 +7,12 @@ Supersedes `youtube-title-description-format.md` (the Day 9 layout). Enforced by
 - 91% of watch time is on mobile. Viewers arrive via Browse/Suggested (devotional/worship content) and Search.
 - Old titles ("Day 25: The Tabernacle – Bezalel, Oholiab & the Glory of t…") were cut off, led with a number nobody searches, and the thumbnails put "DAY 25" first.
 
+## Update 2026-12-29 (from YouTube's own metadata assistant + our data)
+- Title A/B test: style **A** = book-first (below). Style **B** = short curiosity hook (<= 28 chars) then the book: `One Spot Banished Him: Leviticus 11–15 Explained | Day 28`. Book + chapters must still be inside the first 45 chars. Set `title_style` in meta (A or B). Run **Day 29 = B**, Day 30 = A, then compare impressions, CTR and search views in Studio (>= 3 days each) and keep the winner. Do not mix styles within a day.
+- Thumbnail headline: **2-3 words** (4-5 only if needed), adds tension or teases the payoff, never repeats the title. Set `thumb.layout` and **rotate** between `closeup` (one emotional moment, face or hand), `split` (law vs grace, before/after) and `outlier` (one person apart from a crowd). Never the same layout two days in a row. Keep font, palette and character style constant.
+- Description summary (2-3 sentences) must say how the passage points to Jesus.
+- Enforced in ytcheck (warnings): headline words, no title repetition, layout rotation, Jesus in the summary; title_style A/B check.
+
 ## Title (search-first)
 `<Book> <chapters> Explained: <Topic hook> | Day N`   e.g. `Leviticus 1–7 Explained: The Offerings and a Way Back to God | Day 26`
 - Book + chapter range within the first 40 characters. Do NOT start with "Day N:". Day number goes last.
