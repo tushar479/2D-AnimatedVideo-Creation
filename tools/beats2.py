@@ -1,6 +1,6 @@
 # ---- crowd v2 (2026-12-11): many different faces, heights, clothes; reactions start at different moments. Needs engine7_acting.js (xa0..xa59).
 KIDS=[i for i in range(60) if i%6==5]
-def crowdx(A,x0,x1,n=14,rows=3,y0=830,dy=44,s0=.6,ds=.2,face=.5,seed=1,mood=None,react=None,hands_up=None,focus=None,mix=None,kids=.12,prostrate=None,**kw):
+def crowdx(A,x0,x1,n=14,rows=3,y0=830,dy=44,s0=.6,ds=.2,face=.5,seed=1,mood=None,react=None,hands_up=None,focus=None,mix=None,kids=.12,prostrate=None,sitall=None,standall=None,scatter=None,ripple=None,**kw):
     """n people from 60 different extras (+ optional named chars in `mix`, ~25%).
     react=(t0,'joy'|'fear'|..): everyone reacts, each starting 0..1.2 s apart.  hands_up=t0 likewise staggered.  prostrate=t0: each person goes face-down at their own time/depth (engine19).  react mood may be a list (each person picks one).
     focus=x : about half the crowd looks at that x (speaker / event), the rest glance around."""
@@ -25,6 +25,14 @@ def crowdx(A,x0,x1,n=14,rows=3,y0=830,dy=44,s0=.6,ds=.2,face=.5,seed=1,mood=None
                 t=hands_up+r.uniform(0,1.2);d['aw']=[[0,0],[t,0],[t+.5,1]];d['armN']=[[t+.5,[105+r.randint(-10,14),-250+r.randint(-14,8)]]];d['armF']=[[t+.5,[-100+r.randint(-14,10),-250+r.randint(-14,8)]]]
             if prostrate is not None:
                 tp=prostrate+r.uniform(0,1.6);d['do']=[[round(tp,2),'prostrate',0,{'depth':round(r.uniform(.55,1),2)}]]
+            if sitall is not None:
+                d.setdefault('do',[]).append([round(sitall+r.uniform(0,1.4),2),'sitdown',.8,{}])
+            if standall is not None:
+                d.setdefault('do',[]).append([round(standall+r.uniform(0,1.2),2),'standup',.8,{}])
+            if scatter is not None:   # scatter=(t0,fromx): everyone flees away from that x
+                d.setdefault('do',[]).append([round(scatter[0]+r.uniform(0,.6),2),'flee',1.6,{'dir':(1 if xx>scatter[1] else -1)}])
+            if ripple is not None:    # ripple=(t0,mood): reaction travels left->right across the crowd
+                tr=ripple[0]+1.8*(xx-x0)/max(1,(x1-x0));d.update(merge(emo(round(tr,2),ripple[1],1)))
             d.update(kw);out.append(A(nm,**d))
     return out
 
@@ -99,3 +107,14 @@ def companion(main,char,dx=-230,delay=.4,k=.7,face=None,**kw):
     d=A(char,s=round(main.get('s',1)*.95,3),y=main.get('y',925)+6,x=x,face=face if face is not None else main.get('face',.7),seed=round(r.uniform(0,9),2),**kw)
     if xl:d['amp']=.8;d['lin']=['x']
     d['emo']=_mir(main.get('emo') if isinstance(main.get('emo'),list) else None,delay,k,r);d['gaze']=[[0,main['char']]];return d
+
+
+# ---- engine 27: rider on an animal (2026-12-28) ----
+RIDE_Y={'horse':205,'camel':195,'donkey':125};RIDE_S={'horse':1.0,'camel':1.7,'donkey':1.5}
+def ride(A,kind,x,y,char,face=1,s=1.0,**kw):
+    """returns (prop, actor): `char` sits on an animal prop (horse | camel | donkey). Add the prop to scene props and the actor to actors.
+    x may be a keyframe list [[t,x],..] -> animal and rider move together.  face 1 = facing right, -1 = left."""
+    prop={"t":kind,"x":x,"y":y,"s":s*RIDE_S.get(kind,1.0),"face":face}
+    ay=y-RIDE_Y.get(kind,120)*s
+    act=A(char,x,face*.5,y=ay,s=s,**kw)
+    return prop,act

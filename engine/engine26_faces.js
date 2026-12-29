@@ -47,7 +47,7 @@ head=function(o,h){const f=o.ft;const sv=o.nose;if(f&&f.nose)o.nose=.02;_h(o,h);
   if(hs==='topknot'){ctx.beginPath();ctx.arc(0,-82,17,0,7);ctx.fill();ctx.stroke();ctx.strokeStyle='#c0402c';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-14,-70);ctx.lineTo(14,-70);ctx.stroke()}
   if(hs==='bun'){ctx.beginPath();ctx.arc(0,-70,20,0,7);ctx.fill();ctx.stroke()}
   if(hs==='braids'){for(const sx of [-1,1]){for(let i=0;i<7;i++){ctx.beginPath();ctx.ellipse(sx*(58+Math.sin(i)*2+T*8),8+i*15,7,9,0,0,7);ctx.fill();ctx.stroke()}ctx.fillStyle='#c0402c';ctx.beginPath();ctx.arc(sx*(58+T*8),118,5,0,7);ctx.fill();ctx.fillStyle=hc}}
-  if(hs==='sidelocks'){for(const sx of [-1,1]){ctx.lineWidth=7;ctx.strokeStyle=OUT;ctx.beginPath();ctx.arc(sx*(50+T*7),20,11,0,Math.PI*2*1.3);ctx.stroke();ctx.lineWidth=4;ctx.strokeStyle=hc;ctx.stroke();ctx.beginPath();ctx.arc(sx*(50+T*7),20,5,0,6);ctx.stroke()}}
+  if(hs==='sidelocks'){for(const sx of [-1,1]){const bx=sx*(47+T*7);for(const [lw,col] of [[9,OUT],[5,hc]]){ctx.lineWidth=lw;ctx.strokeStyle=col;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(bx,-6);ctx.bezierCurveTo(bx+sx*6,12,bx-sx*5,30,bx+sx*3,46);ctx.bezierCurveTo(bx+sx*10,56,bx-sx*6,62,bx-sx*2,52);ctx.stroke()}}}
   if(hs==='curls'){for(let i=0;i<9;i++){const a=Math.PI*(1.08+i/8*.84);ctx.beginPath();ctx.arc(Math.cos(a)*50,Math.sin(a)*50-6,11,0,7);ctx.fill();ctx.stroke()}for(const sx of [-1,1])for(let k=0;k<3;k++){ctx.beginPath();ctx.arc(sx*(56+T*6),0+k*20,10,0,7);ctx.fill();ctx.stroke()}}}
  // ---- headwear
  if(f.hat){const H=f.hat;ctx.lineWidth=3;ctx.strokeStyle=OUT;

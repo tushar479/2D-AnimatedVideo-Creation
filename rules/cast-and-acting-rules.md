@@ -87,3 +87,10 @@ Every day, after the voice and words file exist and BEFORE rendering:
 The engine then draws the speaking mouth from real phonemes (lips close for m/b/p, round for oo/w, teeth on lip for f/v), 0.055 s ahead of the audio. Words without data fall back to the old syllable cycle.
 Day 28 test: mouth-openness vs voice loudness correlation: old cycle 0.128, phoneme spread 0.201, phoneme + audio alignment 0.404. Not heard/seen in a real render yet. `tools/liptest.py` renders a face-crop sheet.
 Limits: ~8 mouth shapes; beards hide the mouth on some characters; pocketsphinx was not used (it has no pronunciation for names like Abihu); the audio alignment uses loudness and zero-crossing rate, so noisy or music-heavy audio would hurt it — always feed the dry voice file.
+
+
+## 16. Engine 29 and pre-render feature QA (2026-12-29)
+- Bearded speakers get a ~20% larger mouth; two standing actors closer than ~125 px x scale are nudged apart for the frame (scene key `nospace:1` to disable; not for crowds >6, `do`/`lin`/`sit` actors).
+- Mountain prop redrawn (ridges, shaded face, jagged snow). Side-locks drawn as hanging ringlets. Kneeling bows deeper. Clap hands meet at chest height (still reads as a wave in 3/4 view: use face 0).
+- Before rendering any day run `python3 featqa.py NN` (needs the :8766 server): unknown characters, JS errors in any scene, lip-sync coverage, frame time. Scene option formats: fire {x,y,k}, drift {z,x,y}, rack [[t,px]..], grade 'dusk'|... (wrong types crash the canvas).
+- YouTube rules were updated the same day (title A/B test, 2-3 word headline, layout rotation).

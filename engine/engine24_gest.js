@@ -4,7 +4,7 @@
  BLEND  emo:[[t,'joy+grief',k]]  -> any 2-3 emotions joined with '+' play at once (smiling through tears = 'joy+grief')
  ===== */
 Object.assign(GEST,{
- clap:{hN:'flat',hF:'flat',N:[84,-126],F:[60,-122],gN:-1,gF:-1,bow:.02,osc:t=>[Math.abs(Math.sin(t*7))*20,0],oscF:t=>[-Math.abs(Math.sin(t*7))*20,0]},
+ clap:{hN:'flat',hF:'flat',N:[62,-126],F:[62,-122],gN:-1,gF:-1,bow:.02,osc:t=>[Math.abs(Math.sin(t*7))*32,0],oscF:t=>[0,0]},
  wipetears:{hN:'flat',N:[48,-200],gN:-1,bow:.1,tilt:.06,faceok:1,osc:t=>[Math.sin(t*6)*6,Math.sin(t*6)*3]},
  scratchhead:{hN:'claw',N:[22,-284],gN:1,bow:.02,tilt:.12,faceok:1,osc:t=>[Math.sin(t*10)*14,Math.sin(t*10)*7]},
  handtoear:{hN:'cup',N:[58,-216],gN:-1,tilt:.14,faceok:1},
