@@ -1,0 +1,22 @@
+{
+ "landscape": {
+  "size": [
+   1280,
+   720
+  ],
+  "headline_px_1280": 153
+ },
+ "vertical": {
+  "size": [
+   1080,
+   1920
+  ],
+  "headline_px": 200
+ },
+ "headline": [
+  "SENT",
+  "AWAY?"
+ ],
+ "layout": "split",
+ "badge_small": true
+}

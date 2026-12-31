@@ -23,3 +23,13 @@ const _dp=drawProp;drawProp=function(p,st,t){if(!p||p.t!=='mountain')return _dp(
  if(p.snow){ctx.fillStyle='#f6f6f2';ctx.beginPath();ctx.moveTo(top[0]-w*.19,top[1]+h*.3);for(let i=0;i<=7;i++){const u=i/7;ctx.lineTo(top[0]-w*.19+w*.38*u,top[1]+h*(.3+(i%2?.12:.03)+R()*.04))}ctx.lineTo(top[0]+w*.2,top[1]+h*.3);ctx.lineTo(top[0],top[1]-20);ctx.closePath();ctx.fill()}
  ctx.restore();ctx.restore()};
 })();
+
+// ---- veil2: the temple curtain tearing from top to bottom. prop g = tear progress 0..1 (keyframe it); {t:'veil2',x,y,s,g:[[0,0],[2,1]]}
+{const _dv=drawProp;drawProp=function(p,st,t){if(!p||p.t!=='veil2')return _dv(p,st,t);
+ const g=Math.max(0,Math.min(1,st.g===undefined?(typeof p.g==='number'?p.g:0):st.g)),x=st.x,y=st.y,s=st.s,ty=-244+g*250,gap=g*64;
+ const part=(cx0,cx1,y0,y1,dx,rot)=>{ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.beginPath();ctx.rect(cx0,y0,cx1-cx0,y1-y0);ctx.clip();ctx.translate(dx,-240*(rot?1:0));if(rot)ctx.rotate(rot);ctx.translate(0,240*(rot?1:0));veilP(0,0,1,1,t);ctx.restore()};
+ if(g>0.02){ctx.save();ctx.translate(x,y);ctx.scale(s,s);const gl=ctx.createLinearGradient(0,-244,0,0);gl.addColorStop(0,'rgba(255,240,170,.95)');gl.addColorStop(1,'rgba(255,225,120,.35)');ctx.fillStyle=gl;ctx.beginPath();ctx.moveTo(-gap,-244);ctx.lineTo(gap,-244);ctx.lineTo(g>.98?gap*.7:6,ty);ctx.lineTo(g>.98?-gap*.7:-6,ty);ctx.closePath();ctx.fill();ctx.restore()}
+ part(-100,100,ty,10,0,0);part(-100,0,-250,ty,-gap,-.03*g);part(0,100,-250,ty,gap,.03*g)}}
+
+// ---- sprinkle gesture (flicking blood / water with the fingers)
+Object.assign(GEST,{sprinkle:{hN:'point',N:[96,-150],gN:2,bow:.06,tilt:.04,osc:t=>[Math.sin(t*8)*10,Math.abs(Math.sin(t*8))*22]}});

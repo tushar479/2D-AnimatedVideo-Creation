@@ -8,10 +8,10 @@ day=json.load(open(sys.argv[1]));W=json.load(open(sys.argv[2]))
 CUE={'threw':{'throw','chop','fistup'},'throw':{'throw'},'ground':{'grind','rub'},'scattered':{'scatter','sweep'},'gave':{'give','cupgive','reach','present','handshake'},'give':{'give','cupgive','reach','present'},
  'bowed':{'bowlow','bowto','bow'},'pointed':{'point','pointup','pointdown','pointat'},'embraced':{'embrace','holdhands'},'prayed':{'pray','plead','handsup'},'blessed':{'bless'},'lifted':{'lift','handsup','fistup','pointup'},
  'shouted':{'fistup','handsup','open2'},'beckon':{'beckon','welcome'},'waved':{'wave'},'wept':{'facehands','mourn','headhold'},'covered':{'covermouth','facehands'},'reached':{'reach','present','open2'},
- 'poured':{'pour','anoint'},'pour':{'pour','anoint'},'pouring':{'pour','anoint'},'anointed':{'pour','anoint'},'anointing':{'pour','anoint'},'washed':{'wash','pour','rub'},'washing':{'wash','pour'},'clothed':{'dress'},'dressed':{'dress'},'dabbed':{'dab'},'sprinkled':{'dab','pour'},'faces':{'prostrate'},'prostrate':{'prostrate'}}
+ 'poured':{'pour','anoint'},'pour':{'pour','anoint'},'pouring':{'pour','anoint'},'anointed':{'pour','anoint'},'anointing':{'pour','anoint'},'washed':{'wash','pour','rub'},'washing':{'wash','pour'},'clothed':{'dress'},'dressed':{'dress'},'dabbed':{'dab'},'sprinkled':{'dab','pour','sprinkle'},'faces':{'prostrate'},'prostrate':{'prostrate'}}
 norm=lambda t:re.sub(r"[^a-z']","",str(t).lower())
 # --- engine 19: stem matching + more verbs (a narrated physical verb with no matching action FAILS) ---
-STEM={'pour':{'pour','anoint'},'anoint':{'pour','anoint'},'wash':{'wash','pour','rub'},'clothed':{'dress'},'clothing':{'dress'},'dress':{'dress'},'dab':{'dab'},'sprinkl':{'dab','pour','scatter'},'prostrat':{'prostrate'},
+STEM={'pour':{'pour','anoint'},'anoint':{'pour','anoint'},'wash':{'wash','pour','rub'},'clothed':{'dress'},'clothing':{'dress'},'dress':{'dress'},'dab':{'dab'},'sprinkl':{'dab','pour','scatter','sprinkle'},'prostrat':{'prostrate'},
  'laid':{'touch','give','present','handoff','bless','carry','lift'},'lay':{'touch','give','present','bless','carry'},'place':{'touch','give','present','handoff','carry'},'plac':{'touch','give','present','handoff','carry'},
  'brought':{'carry','give','present','handoff','walk','reach'},'carri':{'carry','lift','handoff'},'carr':{'carry','lift','handoff'},'slaughter':{'touch','chop','throw','fistup'},'struck':{'chop','fistup','throw'},
  'stretch':{'reach','open2','present','touch'},'touch':{'touch','bless','pat','comfort'},'knelt':{'kneel','bowlow','prostrate'},'kneel':{'kneel','bowlow','prostrate'},'embrac':{'embrace','holdhands'},'tore':{'tear'},'torn':{'tear'},'tearing':{'tear'},'rend':{'tear'},'rent':{'tear'}}
@@ -43,6 +43,8 @@ def skip_reason(i,Ws):
     for x in reversed(Ws[max(0,i-4):i]):
         if str(x[3]).rstrip()[-1:] in '.?!':break
         sent.append(norm(x[3]))
+    if any(x in ('smoke','cloud','curtain','veil','goat','light','fire') for x in sent[:5]) :return 'inanimate or animal subject'
+    if sent and sent[0]=='holy' and norm(Ws[i][3])=='place':return 'noun (the Most Holy Place)'
     if any(x in NEG for x in sent):return 'negated'
     if any(x in HYP for x in sent):return 'hypothetical'
     if any(x in GEN for x in sent[:3]) and 'word' in sent+['']*0 :return 'general statement'
