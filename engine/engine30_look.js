@@ -18,7 +18,7 @@ person=function(o,p){
  const cx=m.a*p.x+m.e,by=m.d*p.y+m.f,hh=640*p.s*sc,ww=200*p.s*sc;
  const x0=Math.max(0,Math.floor(cx-ww)),x1=Math.min(W,Math.ceil(cx+ww)),y0=Math.max(0,Math.floor(by-hh)),y1=Math.min(H,Math.ceil(by+50*p.s*sc));
  const w=x1-x0,h=y1-y0;if(w<30||h<30||(p.rot&&Math.abs(p.rot)>.5))return _pL(o,p);
- _O=_O||mk();_R=_R||mk();const O=_O.getContext('2d'),R=_R.getContext('2d');
+ _O=_O||mk();_R=_R||mk();window.__LKO=_O;const O=_O.getContext('2d'),R=_R.getContext('2d');
  O.setTransform(1,0,0,1,0,0);O.globalCompositeOperation='source-over';O.globalAlpha=1;O.filter='none';O.clearRect(x0,y0,w,h);
  O.setTransform(m);ctx=O;window.__LKB=1;
  try{_pL(o,p)}finally{ctx=M;window.__LKB=0}
@@ -42,6 +42,30 @@ person=function(o,p){
  R.globalCompositeOperation='destination-out';R.drawImage(_O,x0,y0,w,h,x0-L*k,y0,w,h);R.globalCompositeOperation='source-in';R.fillStyle='rgba(255,226,160,.9)';R.fillRect(x0,y0,w,h);
  O.save();O.beginPath();O.rect(x0,y0,w,h);O.clip();O.globalCompositeOperation='source-atop';O.globalAlpha=.3;O.drawImage(_R,x0,y0,w,h,x0,y0,w,h);O.restore();
  M.save();M.setTransform(1,0,0,1,0,0);M.drawImage(_O,x0,y0,w,h,x0,y0,w,h);M.restore();
+};
+
+
+/* ---------- 4. faces: skin depth, cheeks, beard strands, hair sheen ---------- */
+const _hd30=head;
+head=function(o,h){_hd30(o,h);if(!window.__LOOK||(window.__LKD&2048)||window.__LKB&&0)return;
+ try{
+ const fw=o.fw||1,fh=o.fh||1,L=window.__LKL,T=h.turn||0;
+ ctx.save();ctx.beginPath();ctx.ellipse(0,0,52*fw,58*fh,0,0,7);ctx.clip();
+ // key light: forehead/cheek highlight on the lit side, shade on the other
+ let g=ctx.createRadialGradient(L*22,-22,2,L*10,-6,70);g.addColorStop(0,'rgba(255,238,210,.20)');g.addColorStop(1,'rgba(255,238,210,0)');ctx.fillStyle=g;ctx.fillRect(-70,-70,140,140);
+ g=ctx.createLinearGradient(-L*56,0,-L*8,0);g.addColorStop(0,'rgba(90,40,30,.20)');g.addColorStop(1,'rgba(90,40,30,0)');ctx.fillStyle=g;ctx.fillRect(-70,-70,140,140);
+ // warm cheeks (only when no full beard covers them) and under-brow shade
+ const bd=o.beard&&o.beard!=='none';
+ if(!bd&&!o.veil){for(const sx of [-1,1]){const cxk=sx*28+T*8;g=ctx.createRadialGradient(cxk,16,1,cxk,16,17);g.addColorStop(0,'rgba(232,110,95,.20)');g.addColorStop(1,'rgba(232,110,95,0)');ctx.fillStyle=g;ctx.fillRect(cxk-20,-2,40,40)}}
+ g=ctx.createLinearGradient(0,-22,0,-2);g.addColorStop(0,'rgba(70,35,20,.10)');g.addColorStop(1,'rgba(70,35,20,0)');ctx.fillStyle=g;ctx.fillRect(-54,-22,108,22);
+ // chin / jaw shade
+ g=ctx.createLinearGradient(0,34,0,60*fh);g.addColorStop(0,'rgba(70,35,20,0)');g.addColorStop(1,'rgba(70,35,20,.16)');ctx.fillStyle=g;ctx.fillRect(-60,30,120,40);
+ // beard: strands + sheen
+ if(bd&&o.beard!=='stubble'){ctx.lineCap='round';for(let i=-5;i<=5;i++){const bx=i*8+T*6;ctx.strokeStyle='rgba(0,0,0,.14)';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(bx*.9,16);ctx.quadraticCurveTo(bx*1.08+(i%2)*3,34,bx*.8,60);ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(bx*.9+3,18);ctx.quadraticCurveTo(bx*1.08+(i%2)*3+3,34,bx*.8+3,58);ctx.stroke()}}
+ ctx.restore();
+ // hair sheen (short/long/curly hair only, no head-covering)
+ if(o.hair&&!o.cloth&&!o.veil&&!o.turban&&!o.mitre&&!o.helmet&&!o.crown&&!o.nemes&&!o.wig&&(o.long||o.short||o.curly)){ctx.save();ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-34+L*-2,-50);ctx.quadraticCurveTo(-8*L-6,-66,26,-58);ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,.18)';ctx.beginPath();ctx.moveTo(-26,-44);ctx.quadraticCurveTo(0,-58,30,-48);ctx.stroke();ctx.restore()}
+ }catch(e){}
 };
 
 /* ---------- 2. better goat ---------- */
