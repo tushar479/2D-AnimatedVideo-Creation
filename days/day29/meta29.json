@@ -113,9 +113,9 @@
  ],
  "thumb": {
   "char": "aaron",
-  "char_x": 470,
+  "char_x": 400,
   "char_s": 1.75,
-  "char_y": 1060,
+  "char_y": 1075,
   "emo": "awe",
   "layout": "split",
   "headline": [
@@ -128,14 +128,35 @@
   "props": [
    {
     "t": "goat",
-    "x": 1480,
-    "y": 1050,
-    "s": 1.5,
+    "x": 1560,
+    "y": 1078,
+    "s": 1.85,
     "g": 1
    }
   ],
   "v_crop": 400,
-  "v_shift": -130
+  "v_shift": -130,
+  "pop": 1,
+  "glow": [
+   0.5,
+   0.45,
+   0.3
+  ],
+  "grade": "glory",
+  "bg": "temple",
+  "v_char_x": 640,
+  "v_props": [
+   {
+    "t": "goat",
+    "x": 880,
+    "y": 700,
+    "s": 1.0,
+    "g": 1
+   }
+  ],
+  "v_text_y": 1240,
+  "v_char_s": 1.15,
+  "v_char_y": 700
  },
  "version": ""
 }

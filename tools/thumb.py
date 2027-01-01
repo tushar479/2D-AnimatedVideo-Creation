@@ -4,7 +4,8 @@ Builds landscape (1280x720) + vertical (1080x1920) thumbnails per rules/youtube-
 meta.thumb = {char, char_x, char_s, char_y, emo, props:[{t,x,y,s,g,..}], headline:[l1,l2], subline, sky, grade, words(optional)}
 Needs engine_full.html in --engine (default /home/claude/proto) and playwright. Auto-fits every text so it never leaves the image."""
 import sys,os,json,subprocess,time,urllib.request
-from PIL import Image,ImageDraw,ImageFont
+from PIL import Image,ImageDraw,ImageFont,ImageEnhance,ImageFilter
+import numpy as np
 FONT='/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
 Y=(255,216,74);W=(255,255,255)
 def F(s):return ImageFont.truetype(FONT,int(s))
@@ -13,6 +14,15 @@ def fit(d,text,maxw,size,minsize=40):
     return size
 def txt(d,xy,t,size,fill,anchor='la'):
     d.text(xy,t,font=F(size),fill=fill,anchor=anchor,stroke_width=max(4,size//12),stroke_fill=(0,0,0))
+
+def pop(im,glow=None):
+    """Make a thumbnail punchier: saturation, contrast, soft glow at `glow`=(x,y,r) fractions, vignette, sharpen. Use meta.thumb.pop=1."""
+    im=ImageEnhance.Color(im).enhance(1.35);im=ImageEnhance.Contrast(im).enhance(1.18);im=ImageEnhance.Brightness(im).enhance(1.04)
+    w,h=im.size;yy,xx=np.mgrid[0:h,0:w].astype(np.float32);a=np.asarray(im).astype(np.float32)
+    if glow:
+        gx,gy,gr=glow[0]*w,glow[1]*h,glow[2]*w;g=np.exp(-(((xx-gx)**2+(yy-gy)**2)/(2*gr*gr)))[...,None];a=a+g*np.array([45,30,5],np.float32)
+    v=1-0.55*np.clip((((xx-w/2)/(w/2))**2+((yy-h/2)/(h/2))**2)/1.6,0,1)[...,None];a=a*v
+    return Image.fromarray(np.clip(a,0,255).astype(np.uint8)).filter(ImageFilter.UnsharpMask(2,90,3))
 def server_up(port):
     try:urllib.request.urlopen(f'http://localhost:{port}/engine_full.html',timeout=2);return True
     except Exception:return False
@@ -20,9 +30,9 @@ def ensure_server(engine,port=8766):
     if not server_up(port):
         subprocess.Popen(['python3','-m','http.server',str(port)],cwd=engine,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True);time.sleep(2)
     assert server_up(port),'cannot serve engine_full.html from '+engine
-def scene(meta,xshift=0):
+def scene(meta,xshift=0,vert=False):
     t=meta['thumb'];sc={"t0":0,"dur":6,"n0":0,"bg":t.get('bg','camp'),"opt":{"sky":t.get('sky','gold'),"sx":1500,"oakx":-3000,"tentx":-3000},"grade":t.get('grade','glory'),"nocut":1,"frame":False,"cam":{"z":1.0},
-      "props":t.get('props',[]),"actors":[{"char":t['char'],"seed":.3,"s":t.get('char_s',1.9),"y":t.get('char_y',1100),"x":t.get('char_x',430)+xshift,"face":t.get('face',.6),
+      "props":(t.get('v_props') if vert and t.get('v_props') else t.get('props',[])),"actors":[{"char":t['char'],"seed":.3,"s":(t['v_char_s'] if vert and 'v_char_s' in t else t.get('char_s',1.9)),"y":(t['v_char_y'] if vert and 'v_char_y' in t else t.get('char_y',1100)),"x":(t['v_char_x'] if vert and 'v_char_x' in t else t.get('char_x',430)+xshift),"face":t.get('face',.6),
       "emo":[[0,t.get('emo','awe'),1]],"gaze":[[0,"cam"]],"aw":[[0,1]],"armN":[[0,t.get('armN',[120,-250])]],"armF":[[0,[60,-30]]]}]}
     return {"scenes":[sc]}
 def shot(engine,scenefile,words,out):
@@ -39,8 +49,9 @@ def main():
     ensure_server(eng);words=t.get('words') or next(f for f in sorted(os.listdir(eng)) if f.startswith('words_day'))
     res={}
     for kind,xs in (('L',0),('V',t.get('v_shift',0))):
-        sf=f'thumb{n}{kind}.json';json.dump(scene(meta,xs),open(os.path.join(eng,sf),'w'));raw=f'/tmp/thumb{n}{kind}_raw.png';shot(eng,sf,words,raw)
+        sf=f'thumb{n}{kind}.json';json.dump(scene(meta,xs,kind=='V'),open(os.path.join(eng,sf),'w'));raw=f'/tmp/thumb{n}{kind}_raw.png';shot(eng,sf,words,raw)
         im=Image.open(raw).convert('RGB')
+        if t.get('pop'):im=pop(im,t.get('glow'))
         if kind=='L':
             d=ImageDraw.Draw(im);tx=t.get('text_x',740);maxw=1920-tx-40
             s1=fit(d,h[0],maxw,230);s2=fit(d,h[1],maxw,230) if len(h)>1 else 0
