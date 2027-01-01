@@ -13,7 +13,7 @@ function grainPat(){if(_grain)return _grain;const t=document.createElement('canv
 /* ---------- 1. character lighting ---------- */
 const _pL=person;
 person=function(o,p){
- if(!window.__LOOK||p.back||window.__LKB||!(p.s>0.5))return _pL(o,p);
+ if(!window.__LOOK||(window.__LKD&1024)||p.back||window.__LKB||!(p.s>0.5))return _pL(o,p);
  const M=ctx,m=M.getTransform(),sc=Math.hypot(m.a,m.b)||1;
  const cx=m.a*p.x+m.e,by=m.d*p.y+m.f,hh=640*p.s*sc,ww=200*p.s*sc;
  const x0=Math.max(0,Math.floor(cx-ww)),x1=Math.min(W,Math.ceil(cx+ww)),y0=Math.max(0,Math.floor(by-hh)),y1=Math.min(H,Math.ceil(by+50*p.s*sc));
@@ -27,7 +27,7 @@ person=function(o,p){
  O.setTransform(1,0,0,1,0,0);O.save();O.beginPath();O.rect(x0,y0,w,h);O.clip();O.globalCompositeOperation='source-atop';
  // key light across the body
 
- let g=O.createLinearGradient(cx+L*ww*.9,0,cx-L*ww*.9,0);g.addColorStop(0,'rgba(255,214,150,.15)');g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(120,75,95,.15)');O.fillStyle=g;if(!(window.__LKD&16))O.fillRect(x0,y0,w,h);
+ let g=O.createLinearGradient(cx+L*ww*.9,0,cx-L*ww*.9,0);g.addColorStop(0,'rgba(255,214,150,.15)');g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(120,75,95,.09)');O.fillStyle=g;if(!(window.__LKD&16))O.fillRect(x0,y0,w,h);
  // top light / ground bounce
  g=O.createLinearGradient(0,by-500*u,0,by);g.addColorStop(0,'rgba(255,240,215,.05)');g.addColorStop(.55,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(150,80,30,.13)');O.fillStyle=g;if(!(window.__LKD&32))O.fillRect(x0,y0,w,h);
  // cloth weave
@@ -40,7 +40,7 @@ person=function(o,p){
  // rim light on the lit edge
  const k=Math.max(3,6*u);R.setTransform(1,0,0,1,0,0);R.globalAlpha=1;R.globalCompositeOperation='source-over';R.clearRect(x0,y0,w,h);R.drawImage(_O,x0,y0,w,h,x0,y0,w,h);
  R.globalCompositeOperation='destination-out';R.drawImage(_O,x0,y0,w,h,x0-L*k,y0,w,h);R.globalCompositeOperation='source-in';R.fillStyle='rgba(255,226,160,.9)';R.fillRect(x0,y0,w,h);
- O.save();O.beginPath();O.rect(x0,y0,w,h);O.clip();O.globalCompositeOperation='source-atop';O.globalAlpha=.4;O.drawImage(_R,x0,y0,w,h,x0,y0,w,h);O.restore();
+ O.save();O.beginPath();O.rect(x0,y0,w,h);O.clip();O.globalCompositeOperation='source-atop';O.globalAlpha=.3;O.drawImage(_R,x0,y0,w,h,x0,y0,w,h);O.restore();
  M.save();M.setTransform(1,0,0,1,0,0);M.drawImage(_O,x0,y0,w,h,x0,y0,w,h);M.restore();
 };
 
@@ -119,15 +119,17 @@ bgDesert=function(T,cam,o){_bd(T,cam,o);if(!window.__LOOK)return;
 };
 // foreground dust motes + soft bokeh
 const _fg=fgDesert;
-fgDesert=function(T,cam){_fg(T,cam);if(!window.__LOOK)return;
+fgDesert=function(T,cam){_fg(T,cam);if(!window.__LOOK||(window.__LKD&256))return;
  ctx.save();ctx.globalCompositeOperation='lighter';
  for(let i=0;i<46;i++){const r1=Math.sin(i*91.7+3.3)*43758.5,r2=Math.sin(i*47.3+9.1)*24634.6,r3=Math.sin(i*13.7+1.9)*9301.3,fr=a=>a-Math.floor(a);
   const x=((fr(r1)*W*1.1+T*(8+fr(r3)*16))%(W+120))-60,y=260+fr(r2)*700+Math.sin(T*.6+i)*14,rad=1+fr(r3)*2.2,al=.16+.26*fr(r1*r2);ctx.fillStyle=`rgba(255,236,190,${al})`;ctx.beginPath();ctx.arc(x,y,rad,0,7);ctx.fill()}
- for(let i=0;i<5;i++){const r=Math.sin(i*33.3+2)*1e4,fr=r-Math.floor(r),x=((fr*W*1.2+T*5*(1+i*.3))%(W+300))-150,y=520+((Math.sin(i*7.7)*1e3)%1+1)%1*420,rad=50+fr*60;const bg=ctx.createRadialGradient(x,y,0,x,y,rad);bg.addColorStop(0,'rgba(255,230,170,.08)');bg.addColorStop(1,'rgba(255,230,170,0)');ctx.fillStyle=bg;ctx.fillRect(x-rad,y-rad,rad*2,rad*2)}
+ for(let i=0;i<5;i++){const r=Math.sin(i*33.3+2)*1e4,fr=r-Math.floor(r),x=((fr*W*1.2+T*5*(1+i*.3))%(W+300))-150,y=520+((Math.sin(i*7.7)*1e3)%1+1)%1*420,rad=50+fr*60;const bg=ctx.createRadialGradient(x,y,0,x,y,rad);bg.addColorStop(0,'rgba(255,230,170,.025)');bg.addColorStop(1,'rgba(255,230,170,0)');ctx.fillStyle=bg;ctx.fillRect(x-rad,y-rad,rad*2,rad*2)}
  ctx.restore()};
 
 // split-tone grade over outdoor scenes: warm top, cool bottom
 const _ds30=drawScene;
-drawScene=function(sc,t){_ds30(sc,t);if(!window.__LOOK||!(sc.bg==='desert'||sc.bg==='camp'))return;
- ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='soft-light';const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,190,110,.20)');g.addColorStop(.55,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(60,60,130,.30)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore()};
+drawScene=function(sc,t){_ds30(sc,t);if(!window.__LOOK||(window.__LKD&512)||!(sc.bg==='desert'||sc.bg==='camp'))return;
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='soft-light';const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,190,110,.10)');g.addColorStop(.55,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(60,60,130,.12)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // win back the colour the haze and glow take away
+ _R=_R||mk();const R=_R.getContext('2d');R.setTransform(1,0,0,1,0,0);R.globalCompositeOperation='copy';R.filter='none';R.globalAlpha=1;R.drawImage(c,0,0);ctx.globalCompositeOperation='copy';ctx.filter='saturate(1.16) contrast(1.05)';ctx.drawImage(_R,0,0);ctx.filter='none';ctx.restore()};
 })();
