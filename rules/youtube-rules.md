@@ -52,3 +52,9 @@ Goal: every video should be what people are already searching/watching for these
 5. Then write the script (line 1 = the researched hook as a question), the title (must contain a researched search phrase) and Shorts.
 6. `ytcheck` fails the day if the research is missing or incomplete (warn only for legacy days <= 26).
 Note: trends are a snapshot; re-check if the video is delayed more than ~2 weeks.
+
+## Update 2026-12-31 (Day 29 review - remember from Day 30 on)
+1. **The thumbnail must show the video's most curious visual** (the goat for Day 29, not just a character). A character plus vague text is not enough. Keep the prop small enough not to overlap the text or the subline, and look at the PNG before delivering.
+2. **Headline: tension over word count.** 2-3 words is the target; a 4-word headline is fine when it is clearer and more curious (e.g. "SINS ON A GOAT?"). Accept the ytcheck word-count warning in that case.
+3. **The description must not repeat itself.** The hook sentence and the summary may not say the same fact twice (e.g. "once a year" in both). Reread the finished youtubeNN.md for repeats.
+4. **Each day, before delivering, give the user a short "will it work" review** (thumbnail, title, description, and how it fits YouTube, Shorts, Instagram, Facebook and TikTok). No promises of going viral.

@@ -4,18 +4,18 @@
    1280,
    720
   ],
-  "headline_px_1280": 153
+  "headline_px_1280": 121
  },
  "vertical": {
   "size": [
    1080,
    1920
   ],
-  "headline_px": 200
+  "headline_px": 192
  },
  "headline": [
-  "SENT",
-  "AWAY?"
+  "SINS ON",
+  "A GOAT?"
  ],
  "layout": "split",
  "badge_small": true

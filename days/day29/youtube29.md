@@ -4,7 +4,7 @@ Where Did Your Sin Go? Leviticus 16–18 Explained | Day 29
 DESCRIPTION:
 Leviticus 16–18 summary: what was the Day of Atonement, why were there two goats, where did the scapegoat go, and how does Jesus carry our sins away? Explained in 6 minutes. 🕊️
 
-What would you do if all your sins were put on a goat, and that goat walked away into the wilderness? In Leviticus, Israel saw exactly that once a year. Once a year, on the Day of Atonement, the high priest enters the Most Holy Place with blood, then lays Israel's sins on a goat that is sent far into the wilderness. Years later, Jesus, our true High Priest and the Lamb of God, gives His own blood once for all, and the curtain of the temple is torn from top to bottom. The way into God's presence is open.
+What would you do if all your sins were put on a goat, and that goat walked away into the wilderness? In Leviticus, Israel saw exactly that. Once a year, on the Day of Atonement, the high priest enters the Most Holy Place with blood, then lays Israel's sins on a goat that is sent far into the wilderness. Years later, Jesus, our true High Priest and the Lamb of God, gives His own blood once for all, and the curtain of the temple is torn from top to bottom. The way into God's presence is open.
 
 📖 Scripture: Leviticus 16–18
 ✨ Key verse: “On this day atonement will be made for you, to make you clean. From all your sins you will be clean before the Lord.” (Leviticus 16:30, paraphrased)
