@@ -180,6 +180,57 @@ function litProp(name,wb,hb,opt){
   return ret};
  try{window[name]=wrapped}catch(e){}
  try{eval(name+'=wrapped')}catch(e){}}
+
+/* ---------- 5a. redrawn objects: young bull, bronze altar ---------- */
+const _cow0=cowP;
+cowP=function(x,y,s,fs,t,seed){if(!window.__LOOK)return _cow0(x,y,s,fs,t,seed);
+ const sd=Math.abs(Math.floor((seed||0)*7))%3,coat=[['#b98a57','#8f6638','#d9b988'],['#6f4c34','#4a3222','#8f6a4c'],['#e9dcc2','#bfae8f','#fff6e2']][sd],w=Math.sin(t*1.8+(seed||0))*2,b=Math.sin(t*1.5)*1;
+ const OUTc=(typeof OUT!=='undefined'?OUT:'#3a2a1c'),P=(fill)=>{ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=OUTc;ctx.lineWidth=3;ctx.stroke()};
+ ctx.save();ctx.translate(x,y);ctx.scale(s*fs,s);
+ ctx.fillStyle='rgba(60,30,0,.28)';ctx.beginPath();ctx.ellipse(0,4,92,10,0,0,7);ctx.fill();
+ const leg=(lx,near)=>{ctx.strokeStyle=OUTc;ctx.lineWidth=21;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(lx,-58);ctx.lineTo(lx+(near?2:-2),-8);ctx.stroke();ctx.strokeStyle=near?coat[0]:coat[1];ctx.lineWidth=16;ctx.beginPath();ctx.moveTo(lx,-58);ctx.lineTo(lx+(near?2:-2),-8);ctx.stroke();ctx.fillStyle='#2b1f16';ctx.beginPath();ctx.roundRect(lx-8+(near?2:-2),-12,16,13,3);ctx.fill()};
+ leg(-52,0);leg(40,0);
+ // tail
+ ctx.strokeStyle=OUTc;ctx.lineWidth=8;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-74,-92+b);ctx.quadraticCurveTo(-92,-70,-88+w,-34);ctx.stroke();ctx.strokeStyle=coat[1];ctx.lineWidth=4.5;ctx.beginPath();ctx.moveTo(-74,-92+b);ctx.quadraticCurveTo(-92,-70,-88+w,-34);ctx.stroke();ctx.fillStyle='#2b1f16';ctx.beginPath();ctx.ellipse(-88+w,-30,7,13,0,0,7);ctx.fill();
+ // body with shoulder hump
+ ctx.beginPath();ctx.moveTo(-76,-84+b);ctx.bezierCurveTo(-74,-116+b,-30,-118+b,0,-112+b);ctx.bezierCurveTo(24,-118+b,52,-132+b,64,-112+b);ctx.bezierCurveTo(84,-100+b,84,-70+b,66,-58+b);ctx.bezierCurveTo(30,-46+b,-30,-44+b,-62,-52+b);ctx.bezierCurveTo(-84,-58+b,-82,-76+b,-76,-84+b);ctx.closePath();
+ const bg=ctx.createLinearGradient(0,-130+b,0,-44+b);bg.addColorStop(0,coat[2]);bg.addColorStop(.35,coat[0]);bg.addColorStop(1,coat[1]);P(bg);
+ ctx.save();ctx.clip();ctx.strokeStyle='rgba(60,35,15,.22)';ctx.lineWidth=2;for(let i=0;i<22;i++){const fx=-70+i*7,fy=-84+Math.sin(i*1.9)*10+b;ctx.beginPath();ctx.moveTo(fx,fy-14);ctx.quadraticCurveTo(fx+3,fy,fx-2,fy+16);ctx.stroke()}ctx.fillStyle='rgba(30,15,5,.20)';ctx.beginPath();ctx.ellipse(0,-44+b,86,20,0,0,7);ctx.fill();ctx.restore();
+ leg(-30,1);leg(58,1);
+ // head, lowered, broad muzzle
+ ctx.save();ctx.translate(84,-92+b+w*.4);ctx.rotate(.22);ctx.scale(1.15,1.15);
+ ctx.beginPath();ctx.moveTo(-14,-22);ctx.bezierCurveTo(10,-30,34,-20,44,-2);ctx.bezierCurveTo(52,10,46,24,34,26);ctx.bezierCurveTo(14,30,-8,24,-18,8);ctx.closePath();const hg=ctx.createLinearGradient(-10,-24,40,26);hg.addColorStop(0,coat[0]);hg.addColorStop(1,coat[1]);P(hg);
+ ctx.beginPath();ctx.ellipse(38,14,15,12,.2,0,7);P('#e3b3a0');ctx.fillStyle='#5a3028';ctx.beginPath();ctx.ellipse(42,12,2.6,2,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(34,17,2.4,1.8,0,0,7);ctx.fill();
+ // eye
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(14,-8,5.2,4.2,0,0,7);ctx.fill();ctx.strokeStyle=OUTc;ctx.lineWidth=1.8;ctx.stroke();ctx.fillStyle='#1a0f08';ctx.beginPath();ctx.arc(15.2,-8,2.8,0,7);ctx.fill();
+ // horns
+ for(const [hx,ho] of [[-4,0],[8,4]]){ctx.strokeStyle=OUTc;ctx.lineWidth=11;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(hx,-22);ctx.quadraticCurveTo(hx-12,-50-ho,hx+10,-62-ho);ctx.stroke();ctx.strokeStyle='#efe2c0';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(hx,-22);ctx.quadraticCurveTo(hx-12,-50-ho,hx+10,-62-ho);ctx.stroke()}
+ // ears
+ ctx.fillStyle=coat[1];ctx.beginPath();ctx.ellipse(-16,-14,14,7,-.35,0,7);P(coat[1]);
+ ctx.restore();ctx.restore()};
+
+const _ba0=baltarP;
+baltarP=function(x,y,s,g,t){if(!window.__LOOK)return _ba0(x,y,s,g,t);
+ const OUTc=(typeof OUT!=='undefined'?OUT:'#3a2a1c');ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+ ctx.fillStyle='rgba(40,20,0,.30)';ctx.beginPath();ctx.ellipse(0,6,130,13,0,0,7);ctx.fill();
+ // carrying poles + rings
+ ctx.strokeStyle='#5a3c1a';ctx.lineWidth=9;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-150,-34);ctx.lineTo(150,-34);ctx.stroke();ctx.strokeStyle='#8a5e30';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-150,-36);ctx.lineTo(150,-36);ctx.stroke();
+ // far horns
+ ctx.fillStyle='#b8763a';ctx.strokeStyle=OUTc;ctx.lineWidth=3;for(const sx of [-1,1]){ctx.beginPath();ctx.moveTo(sx*64,-116);ctx.quadraticCurveTo(sx*72,-136,sx*56,-140);ctx.lineTo(sx*52,-124);ctx.closePath();ctx.fill();ctx.stroke()}
+ // body: bronze
+ const bg=ctx.createLinearGradient(-92,-108,92,-2);bg.addColorStop(0,'#e0a35c');bg.addColorStop(.5,'#b9783a');bg.addColorStop(1,'#7f4d25');
+ ctx.fillStyle=bg;ctx.strokeStyle=OUTc;ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(-92,-108,184,106,6);ctx.fill();ctx.stroke();
+ ctx.save();ctx.clip();ctx.strokeStyle='rgba(60,30,10,.35)';ctx.lineWidth=2;for(let r=0;r<3;r++)for(let i=-84;i<=84;i+=14){ctx.fillStyle='rgba(60,30,10,.45)';ctx.beginPath();ctx.arc(i+(r%2)*7,-84+r*30,2.3,0,7);ctx.fill();ctx.fillStyle='rgba(255,230,170,.35)';ctx.beginPath();ctx.arc(i+(r%2)*7-.8,-85+r*30,1,0,7);ctx.fill()}
+ ctx.strokeStyle='rgba(50,25,8,.5)';ctx.lineWidth=2.5;for(const yy of [-68,-38]){ctx.beginPath();ctx.moveTo(-92,yy);ctx.lineTo(92,yy);ctx.stroke()}ctx.restore();
+ // rim ledge + grate
+ ctx.fillStyle='#d9a25e';ctx.strokeStyle=OUTc;ctx.lineWidth=3.5;ctx.beginPath();ctx.roundRect(-100,-120,200,16,4);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#2a1a10';ctx.beginPath();ctx.roundRect(-88,-118,176,8,3);ctx.fill();ctx.strokeStyle='#6a5a4a';ctx.lineWidth=1.6;for(let i=-80;i<=80;i+=10){ctx.beginPath();ctx.moveTo(i,-118);ctx.lineTo(i,-110);ctx.stroke()}
+ if(g>0){const cg=ctx.createRadialGradient(0,-112,4,0,-112,90);cg.addColorStop(0,'rgba(255,150,40,'+Math.min(.6,.5*g)+')');cg.addColorStop(1,'rgba(255,90,20,0)');ctx.fillStyle=cg;ctx.fillRect(-100,-180,200,90)}
+ // front horns (curled outward)
+ for(const sx of [-1,1]){ctx.fillStyle='#d99a54';ctx.strokeStyle=OUTc;ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(sx*92,-118);ctx.quadraticCurveTo(sx*100,-146,sx*84,-152);ctx.quadraticCurveTo(sx*88,-140,sx*76,-118);ctx.closePath();ctx.fill();ctx.stroke()}
+ if(g>0){for(const [dx,s2] of [[-30,1],[8,1.3],[40,.9]])flame(dx,-116,s2*g,t+dx,1)}
+ ctx.restore()};
+
 litProp('lamb',150,160,{tex:'wool',ta:.13});
 litProp('sheep',150,160,{tex:'wool',ta:.13});
 litProp('cowP',200,220,{tex:'grain',ta:.10});
